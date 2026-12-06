@@ -1,0 +1,11 @@
+{
+  "weight": {
+    "$type": "fontWeight",
+    "$description": "Weight roles. The same in both themes: on macOS the dark theme already renders light-on-dark one step lighter through greyscale antialiasing (styles/base.css) — a lighter weight on top would thin it twice. Only text whose polarity flips (weight.on-accent.*) is themed.",
+    "text": { "$value": "{font.weight.400}", "$description": "Body copy and code." },
+    "text-small": { "$value": "{font.weight.450}", "$description": "13px and below — body-s, caption. 400 is under a pixel at 12px." },
+    "label": { "$value": "{font.weight.500}", "$description": "Control labels and overlines on ordinary surfaces." },
+    "strong": { "$value": "{font.weight.600}", "$description": "Emphasis inside mono text (<strong>). Not 700: dense Cyrillic (Ж Ш Щ Ы) clogs a mono cell." },
+    "heading": { "$value": "{font.weight.600}", "$description": "All headings. Semibold at most — bold system headings read heavy against the mono." }
+  }
+}

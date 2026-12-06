@@ -7,8 +7,10 @@ not here. This file is what comes next.
 
 | Item | State | Notes |
 |---|---|---|
-| Visual language — palette, typeface, shape, motion character | **Next** | All current values are neutral placeholders |
-| Brand typeface + `@font-face` | Planned | Replace the system stack in `primitive/font.json` |
+| Palette | Done | grey and blue around the reference: dial white (canvas) and dial ink (text); red/green status ramps still neutral |
+| Typeface | Done | System font for headings, IBM Plex Mono for reading (ADR 0005) |
+| Own typeface "Goode Mono" | Idea | OFL fork of Plex Mono tuned towards PT Mono's shapes; separate repo; one-token swap |
+| Shape and motion character | **Next** | Radius and motion values are still neutral placeholders |
 | Figma Variables ↔ `tokens/src` sync | Planned | Export script + drift check, once the Figma library exists |
 | Icon set (`icons/` + Icon component) | Planned | SVG sources, one size grid |
 | Adaptive scaling modes (e.g. 100 / 130 / 150%) | Idea | Decide after the type scale is set |

@@ -85,11 +85,18 @@ const states = [
 
   <Section id="layout" title="Layout">
     <ul class="docs-points">
-      <li><Tok name="--gds-button-height-s" /> <Tok name="--gds-button-height-m" /> <Tok name="--gds-button-height-l" /> <span>minimum height per size</span></li>
-      <li><Tok name="--gds-button-padding-inline-s" /> <Tok name="--gds-button-padding-inline-m" /> <Tok name="--gds-button-padding-inline-l" /> <span>inline padding per size</span></li>
+      <li><Tok name="--gds-button-height-s" /> <span>height of size s — 32</span></li>
+      <li><Tok name="--gds-button-height-m" /> <span>height of size m — 40</span></li>
+      <li><Tok name="--gds-button-height-l" /> <span>height of size l — 48, a full touch target</span></li>
+      <li><Tok name="--gds-button-padding-inline-s" /> <span>inline padding, s</span></li>
+      <li><Tok name="--gds-button-padding-inline-m" /> <span>inline padding, m</span></li>
+      <li><Tok name="--gds-button-padding-inline-l" /> <span>inline padding, l</span></li>
       <li><Tok name="--gds-button-gap" /> <span>gap between label and a future icon</span></li>
       <li><Tok name="--gds-button-radius" /> <span>corner radius</span></li>
-      <li><Tok name="--gds-button-label-s" /> <Tok name="--gds-button-label-m" /> <span>text style (s · m and l)</span></li>
+      <li><Tok name="--gds-button-label-s" /> <span>label of size s — 13px mono</span></li>
+      <li><Tok name="--gds-button-label-m" /> <span>label of size m — 14px mono</span></li>
+      <li><Tok name="--gds-button-label-l" /> <span>label of size l — 15px mono</span></li>
+      <li><Tok name="--gds-weight-on-accent-label" /> <span>label weight on the primary (accent) surface — flips with polarity</span></li>
     </ul>
     <Canvas caption="Sizes side by side — heights 32 · 40 · 48">
       {sizes.map((s) => <button type="button" class="gds-button" data-variant="secondary" data-size={s}>{s}</button>)}

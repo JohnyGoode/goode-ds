@@ -9,6 +9,7 @@
   --docs-content-width: 56rem;
   --docs-swatch-min: 4.5rem;
   --docs-bar-height: 1rem;
+  --docs-measure: 64ch;
 }
 
 /* Shell ------------------------------------------------------------------------------------ */
@@ -65,7 +66,8 @@
   margin: var(--gds-space-16) 0 var(--gds-space-4);
   padding-inline: var(--gds-space-8);
   color: var(--gds-color-text-tertiary);
-  font: var(--gds-text-caption);
+  font: var(--gds-text-overline);
+  letter-spacing: var(--gds-text-overline-letter-spacing);
   text-transform: uppercase;
 }
 
@@ -87,6 +89,7 @@
   border-radius: var(--gds-radius-s);
   color: var(--gds-color-text-secondary);
   font: var(--gds-text-body-s);
+  letter-spacing: var(--gds-text-body-s-letter-spacing);
   text-decoration-line: none;
   transition: background-color var(--gds-motion-state);
 }
@@ -99,13 +102,15 @@
 }
 
 .docs-nav-link[aria-current="page"] {
-  background-color: var(--gds-color-bg-neutral);
+  border-inline-start: var(--gds-border-width-thick) solid transparent;
+  background-color: var(--gds-color-bg-subtle);
   color: var(--gds-color-text-primary);
 }
 
 .docs-nav-status {
   color: var(--gds-color-text-tertiary);
   font: var(--gds-text-caption);
+  letter-spacing: var(--gds-text-caption-letter-spacing);
 }
 
 .docs-theme {
@@ -119,6 +124,7 @@
 .docs-theme-label {
   color: var(--gds-color-text-tertiary);
   font: var(--gds-text-caption);
+  letter-spacing: var(--gds-text-caption-letter-spacing);
 }
 
 .docs-theme-select {
@@ -128,6 +134,7 @@
   background-color: var(--gds-color-bg-canvas);
   color: var(--gds-color-text-primary);
   font: var(--gds-text-body-s);
+  letter-spacing: var(--gds-text-body-s-letter-spacing);
 }
 
 .docs-main {
@@ -151,6 +158,12 @@
   .docs-main {
     padding: var(--gds-space-32) var(--gds-space-16) var(--gds-space-64);
   }
+
+  .docs-nav-list {
+    flex-flow: row wrap;
+    gap: var(--gds-space-4);
+  }
+
 }
 
 /* Page header and "On this page" bar --------------------------------------------------------- */
@@ -185,10 +198,12 @@
 
 .docs-badge {
   padding: var(--gds-space-2) var(--gds-space-8);
+  border: var(--gds-border-width-thin) solid transparent;
   border-radius: var(--gds-radius-full);
   background-color: var(--gds-color-bg-subtle);
   color: var(--gds-color-text-secondary);
   font: var(--gds-text-caption);
+  letter-spacing: var(--gds-text-caption-letter-spacing);
 }
 
 .docs-toc {
@@ -213,17 +228,29 @@
 .docs-toc-link {
   color: var(--gds-color-text-secondary);
   font: var(--gds-text-body-s);
+  letter-spacing: var(--gds-text-body-s-letter-spacing);
 }
 
 /* Sections ---------------------------------------------------------------------------------- */
 
+html {
+  /* Anchors land below the sticky "On this page" bar. */
+  scroll-padding-block-start: var(--gds-space-80);
+}
+
 .docs-section {
   display: flex;
   flex-direction: column;
-  gap: var(--gds-space-16);
+  gap: var(--gds-space-24);
+  min-inline-size: 0;
   padding-block: var(--gds-space-40);
   border-block-end: var(--gds-border-width-thin) solid var(--gds-color-border-default);
-  scroll-margin-block-start: var(--gds-space-48);
+}
+
+.docs-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-8);
 }
 
 .docs-section:last-child {
@@ -265,15 +292,75 @@
   color: var(--gds-color-text-secondary);
 }
 
+/* Reading measure: in a mono, ch is the width of every glyph, so 64ch is exactly 64 characters. */
+.docs-lede,
+.docs-section-lede,
+.docs-section > p,
+.docs-section > ul,
+.docs-section > ol,
+.docs-reading p {
+  max-inline-size: var(--docs-measure);
+}
+
+.docs-reading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-12);
+  padding: var(--gds-space-32) var(--gds-space-24);
+  border: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  border-radius: var(--gds-radius-l);
+  background-color: var(--gds-color-bg-canvas);
+  color: var(--gds-color-text-primary);
+  font: var(--gds-text-body-m);
+}
+
+.docs-reading p {
+  margin: 0;
+}
+
+.docs-reading .docs-caption {
+  text-align: start;
+}
+
+.docs-family {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-12);
+  padding: var(--gds-space-24);
+  border: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  border-radius: var(--gds-radius-l);
+  background-color: var(--gds-color-bg-surface);
+}
+
+.docs-family-sample {
+  margin: 0;
+}
+
 /* Token chip --------------------------------------------------------------------------------- */
 
 .tok {
   padding: 0 var(--gds-space-4);
+  border: var(--gds-border-width-thin) solid transparent;
   border-radius: var(--gds-radius-s);
   background-color: var(--gds-color-bg-subtle);
-  color: var(--gds-color-text-primary);
+  color: var(--gds-color-text-secondary);
   font: var(--gds-text-code);
   white-space: nowrap;
+}
+
+/* Code that is not a token name: outlined, not filled — mono body text needs a visible frame. */
+.docs-section :not(pre) > code:not(.tok) {
+  padding: 0 var(--gds-space-4);
+  border: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  border-radius: var(--gds-radius-s);
+}
+
+.docs-section pre {
+  margin: 0;
+  padding: var(--gds-space-16);
+  border: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  border-radius: var(--gds-radius-m);
+  background-color: var(--gds-color-bg-surface);
 }
 
 /* Canvas ------------------------------------------------------------------------------------ */
@@ -307,6 +394,7 @@
 .docs-caption {
   color: var(--gds-color-text-tertiary);
   font: var(--gds-text-caption);
+  letter-spacing: var(--gds-text-caption-letter-spacing);
   text-align: center;
 }
 
@@ -320,6 +408,7 @@
 .docs-specimen-label {
   color: var(--gds-color-text-secondary);
   font: var(--gds-text-caption);
+  letter-spacing: var(--gds-text-caption-letter-spacing);
 }
 
 /* Docs-only state simulation: shows a pseudo-state statically by reading the component's own hooks.
@@ -345,6 +434,7 @@
   inline-size: 100%;
   border-collapse: collapse;
   font: var(--gds-text-body-s);
+  letter-spacing: var(--gds-text-body-s-letter-spacing);
 }
 
 .docs-table th,
@@ -361,6 +451,7 @@
 .docs-section table th {
   color: var(--gds-color-text-tertiary);
   font: var(--gds-text-label-s);
+  letter-spacing: var(--gds-text-label-s-letter-spacing);
 }
 
 kbd {
@@ -402,14 +493,14 @@ kbd {
 
 .docs-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--docs-sidebar-width), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(var(--docs-sidebar-width), 1fr));
   gap: var(--gds-space-16);
 }
 
 .docs-card {
   display: flex;
   flex-direction: column;
-  gap: var(--gds-space-4);
+  gap: var(--gds-space-12);
   padding: var(--gds-space-20);
   border: var(--gds-border-width-thin) solid var(--gds-color-border-default);
   border-radius: var(--gds-radius-l);
@@ -429,9 +520,16 @@ kbd {
   font: var(--gds-text-heading-3);
 }
 
+/* File names are code: set them in mono, where "ll" can't read as "II". */
+.docs-card strong.docs-card-file {
+  font: var(--gds-text-label-l);
+  letter-spacing: var(--gds-text-label-l-letter-spacing);
+}
+
 .docs-card span {
   color: var(--gds-color-text-secondary);
   font: var(--gds-text-body-s);
+  letter-spacing: var(--gds-text-body-s-letter-spacing);
 }
 
 /* Foundations ------------------------------------------------------------------------------- */
@@ -447,6 +545,7 @@ kbd {
   flex-direction: column;
   gap: var(--gds-space-4);
   font: var(--gds-text-caption);
+  letter-spacing: var(--gds-text-caption-letter-spacing);
 }
 
 .docs-swatch-chip {
@@ -502,6 +601,7 @@ kbd {
   background-color: var(--gds-color-bg-surface-raised);
   color: var(--gds-color-text-secondary);
   font: var(--gds-text-caption);
+  letter-spacing: var(--gds-text-caption-letter-spacing);
 }
 
 .docs-track {
@@ -535,4 +635,35 @@ kbd {
 .docs-type-sample {
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+/* Narrow screens — last in the file so these win over the base rules above. */
+@media (width < 48rem) {
+  .docs-toc {
+    position: static;
+  }
+
+  html {
+    scroll-padding-block-start: 0;
+  }
+
+  /* Tables scroll inside themselves; chips may break anywhere. */
+  .docs-table,
+  .docs-section table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .tok {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* Inside a table, keep cells whole — the table scrolls instead of shredding words. */
+  .docs-table .tok,
+  .docs-table .docs-type-sample,
+  .docs-section table .tok {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
 }

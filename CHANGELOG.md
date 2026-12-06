@@ -5,8 +5,39 @@ Components carry their own semver in their spec; this file records changes acros
 
 ## [Unreleased]
 
+### Changed
+
+- Palette built around the owner's reference — a white watch dial with blue print. `grey.50` is
+  the sampled dial white (`#f0f2f4`, the light canvas), `blue.800` the sampled dial ink
+  (`#1d3658`, primary text). The `accent` primitive ramp is now `blue`; shadows and the light
+  scrim are tinted with the ink (`alpha.ink-*`). Dark theme = the blue dial: navy canvas,
+  dial-white text, a white primary control. All 28 contrast pairs pass (ink on dial white 10.9:1).
+- Typography (ADR 0005): headings in the system font (semibold), all reading text in IBM Plex
+  Mono (variable, IBM's official split WOFF2, self-hosted). Scale — display 48 · h1 36 · h2 28 ·
+  h3 20 · numeral 40 · body 17 / 15 / 13 · labels 15 / 14 / 13 · overline 12 · caption 12 · code 15
+  — with whole-pixel line heights; tracking emitted in rem. Primitive weights are named by value
+  (`font.weight.400`…); `font.family.sans` is now `font.family.system`.
+- Text colours: neutrals carry a diluted ink (hue 258); light tertiary text raised to 4.5:1 (it
+  carries small text); dark primary text softened to `grey.100`; chips and disabled fills are
+  translucent (`alpha.ink-8` / `alpha.white-8`) so they show on any surface.
+- Button 0.1.1: labels in IBM Plex Mono via the label styles (13 / 14 / 15px) with their tracking;
+  the primary label weight follows polarity.
+
 ### Added
 
+- Weight roles (`weight.text`, `text-small`, `label`, `strong`, `heading`) and a polarity weight
+  for labels on the accent surface (`weight.on-accent.label`); greyscale antialiasing in dark only.
+- `styles/fonts.css`: Plex Mono `@font-face` by unicode-range, plus metric-matched fallback faces
+  (PT Mono regular and bold, Menlo / DejaVu Sans Mono, Cascadia Mono, Liberation Mono) so the font
+  swap never reflows text. The docs preload Plex's Latin subset. Package exports `fonts.css` and
+  `base.css`.
+- `text.overline`, `text.label-l`, `text.numeral` styles; base layer: `font-synthesis: none`,
+  themed subtrees reset their text colour, balanced headings, pretty paragraphs, `<strong>` on
+  `weight.strong` (inherited inside headings), scrolling `pre`.
+- Typography page: families, a Russian reading sample in both themes (typeset with non-breaking
+  spaces), weights, figures. Docs: tables scroll inside themselves and the TOC is static below
+  48rem (no sideways scroll at 320px), anchors clear the sticky bar, chips and badges keep an
+  outline in forced colours, code blocks framed.
 - Token pipeline: DTCG 2025.10 sources in three tiers (primitive · semantic · component),
   light and dark themes, `tokens.css` + `tokens.json` output, validation with a contrast gate.
 - Placeholder foundations: OKLCH palette, semantic colour roles, 4px space scale, radius, borders,

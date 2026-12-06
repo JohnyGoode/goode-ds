@@ -1,0 +1,9 @@
+{
+  "weight": {
+    "on-accent": {
+      "$type": "fontWeight",
+      "$description": "Labels on bg.accent, dark theme: ink on the dial-white control, drawn with the dark theme's greyscale antialiasing, which thins dark-on-light text — so one step heavier than weight.label.",
+      "label": { "$value": "{font.weight.550}" }
+    }
+  }
+}

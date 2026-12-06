@@ -2,26 +2,78 @@
 import Docs from '../../layouts/Docs.astro';
 import Section from '../../components/Section.astro';
 import Tok from '../../components/Tok.astro';
-import { group, dim } from '../../lib/tokens';
+import { group, tokens, THEMES, dim } from '../../lib/tokens';
+import { typograf } from '../../lib/typograf';
 
 const styles = group('text');
 const families = group('font.family');
-const weights = group('font.weight');
+const roles = group('weight').filter((w) => !w.themes);
+const polarity = group('weight').filter((w) => w.themes);
+const weightOf = (alias: string | null | undefined) => (alias ? tokens[alias]?.value : undefined);
+
+const reading = [
+  'В уездном городе N было так много парикмахерских заведений и бюро похоронных процессий, что казалось, жители города рождаются лишь затем, чтобы побриться, остричься, освежить голову вежеталем и сразу же умереть. А на самом деле в уездном городе N люди рождались, брились и умирали довольно редко.',
+  'Вопросы любви и смерти не волновали Ипполита Матвеевича Воробьянинова, хотя этими вопросами по роду своей службы он ведал с девяти утра до пяти вечера ежедневно с получасовым перерывом для завтрака.',
+].map(typograf);
 ---
 
 <Docs
   title="Typography"
-  description="Text styles set family, size, weight, line height and tracking together. Sizes are emitted in rem."
+  description="Headings in the platform's system font; everything you read in IBM Plex Mono. Sizes and tracking are rem."
   sections={[
+    { id: 'families', label: 'Families' },
+    { id: 'reading', label: 'Reading' },
     { id: 'styles', label: 'Text styles' },
-    { id: 'primitives', label: 'Families & weights' },
+    { id: 'weights', label: 'Weights' },
+    { id: 'figures', label: 'Figures & Cyrillic' },
     { id: 'rules', label: 'Rules' },
   ]}
 >
-  <Section id="styles" title="Text styles" lede="Use the shorthand: font: var(--gds-text-body-m). Each style also exposes its parts.">
+  <Section id="families" title="Families" lede="Two voices: the device's own UI font for structure, a precise monospace for reading — the dial and its scale.">
+    <div class="docs-cards">
+      <div class="docs-family">
+        <span class="docs-specimen-label">Headings · <Tok name="--gds-font-family-system" /></span>
+        <p class="docs-family-sample" style="font: var(--gds-text-heading-1)" lang="ru">Двенадцать стульев</p>
+        <span>SF Pro on Apple, Segoe UI on Windows, Roboto on Android. Nothing to download.</span>
+      </div>
+      <div class="docs-family">
+        <span class="docs-specimen-label">Text · <Tok name="--gds-font-family-mono" /></span>
+        <p class="docs-family-sample" style="font: var(--gds-text-body-l)" lang="ru">Съешь же ещё этих мягких французских булок</p>
+        <span>IBM Plex Mono, variable 100–700 with a true italic. Self-hosted, OFL.</span>
+      </div>
+    </div>
+    <ul class="docs-points">
+      {families.map((f) => <li><Tok name={f.cssVar} /> <span>{(f.value as string[]).join(', ')}</span></li>)}
+    </ul>
+    <p>
+      Plex arrives as IBM's own split WOFF2 files; a page downloads only the subsets its characters need. Plain Russian text takes Latin and Cyrillic
+      — 62 KB for every weight. The ruble sign adds the Latin Extended subset (24 KB), № and arrows the symbols subset (22 KB), italic its own set on
+      first use. Until Plex arrives, <code>gds-mono-fallback-*</code> faces draw a local monospace — PT Mono on macOS first — scaled to Plex's 0.6 em cell
+      and line box, so nothing reflows on swap.
+    </p>
+  </Section>
+
+  <Section id="reading" title="Reading" lede="Body text at 15/24 on a 64-character measure — the white dial and the blue one. The dark theme's only weight compensation is greyscale antialiasing.">
+    {
+      THEMES.map((theme) => (
+        <div class="docs-reading" data-theme={theme} lang="ru">
+          <span class="docs-specimen-label" lang="en">{theme}</span>
+          <p>{reading[0]}</p>
+          <p>
+            {reading[1].replace(' завтрака.', '')} <strong>завтрака</strong>.
+          </p>
+          <span class="docs-caption">
+            Ильф и&nbsp;Петров, <cite>«Двенадцать стульев»</cite>, 1928 — общественное достояние
+          </span>
+        </div>
+      ))
+    }
+  </Section>
+
+  <Section id="styles" title="Text styles" lede="Use the shorthand: font: var(--gds-text-body-m). Where a style has tracking, also set its -letter-spacing part.">
     <table class="docs-table">
       <thead>
-        <tr><th scope="col">Sample</th><th scope="col">Token</th><th scope="col">Size / line</th><th scope="col">Weight</th></tr>
+        <tr><th scope="col">Sample</th><th scope="col">Token</th><th scope="col">Size / line</th><th scope="col">Tracking</th><th scope="col">Weight</th></tr>
       </thead>
       <tbody>
         {
@@ -33,7 +85,8 @@ const weights = group('font.weight');
                 </p>
               </td>
               <td><Tok name={s.cssVar} /></td>
-              <td>{dim(s.value.fontSize)} / {s.value.lineHeight}</td>
+              <td>{dim(s.value.fontSize)} / {Math.round(s.value.fontSize.value * s.value.lineHeight)}px</td>
+              <td>{dim(s.value.letterSpacing)}</td>
               <td>{s.value.fontWeight}</td>
             </tr>
           ))
@@ -42,18 +95,53 @@ const weights = group('font.weight');
     </table>
   </Section>
 
-  <Section id="primitives" title="Families & weights" lede="Primitives — read only through the text styles.">
+  <Section id="weights" title="Weights" lede="Roles, not numbers — the same in both themes. Only text whose polarity flips between themes gets its own weight.">
     <ul class="docs-points">
-      {families.map((f) => <li><Tok name={f.cssVar} /> <span>{(f.value as string[]).join(', ')}</span></li>)}
-      {weights.map((w) => <li><Tok name={w.cssVar} /> <span>{w.value}</span></li>)}
+      {roles.map((w) => <li><Tok name={w.cssVar} /> <span>{String(w.value)} — {w.description}</span></li>)}
+    </ul>
+    <table class="docs-table">
+      <thead>
+        <tr><th scope="col">Polarity token</th>{THEMES.map((t) => <th scope="col">{t}</th>)}</tr>
+      </thead>
+      <tbody>
+        {
+          polarity.map((w) => (
+            <tr>
+              <td><Tok name={w.cssVar} /></td>
+              {THEMES.map((t) => <td>{weightOf(w.themes?.[t]?.alias)}</td>)}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <p>
+      The primary button flips: dial-white on ink in light (light-on-dark reads heavier, so 450), ink on dial-white in dark (antialiasing thins it, so
+      550).
+    </p>
+  </Section>
+
+  <Section id="figures" title="Figures & Cyrillic">
+    <p class="docs-family-sample" style="font: var(--gds-text-numeral)" lang="ru">Жждлуфя 12:30:45</p>
+    <ul class="docs-points">
+      <li><Tok name="--gds-text-numeral" /> <span>large figures — timers, stats, dial-scale numbers; every digit is one cell wide.</span></li>
+      <li><span>The zero carries a dot, so it never reads as O. For codes and IDs, <code>font-variant-numeric: slashed-zero</code> gives a slashed one.</span></li>
+      <li>
+        <span>
+          Full Russian alphabet with Ё, № and ₽; Bulgarian forms via <code>locl</code>. Quotes <span lang="ru">«ёлочки»</span> outside,
+          <span lang="ru">„лапки“</span> inside; a non-breaking space after one- and two-letter words.
+        </span>
+      </li>
     </ul>
   </Section>
 
   <Section id="rules" title="Rules">
     <ul>
-      <li>Always set a whole text style — never a font size alone.</li>
+      <li>Always set a whole text style — never a font size alone. Set the style's tracking where it has one.</li>
+      <li>Headings in <Tok name="--gds-font-family-system" />; body, labels, captions and code in <Tok name="--gds-font-family-mono" />.</li>
+      <li>Weights come from <Tok name="--gds-weight-text" /> and its siblings — never a raw number.</li>
+      <li>Emphasis with <code>&lt;strong&gt;</code>; italic only for titles. Body measure 64ch; never justify mono text.</li>
+      <li>Nothing below <Tok name="--gds-text-caption" /> (12px). Tracking: 0 from 15px, +0.02em at 12–13px, +0.01em on labels, +0.06em on capitals.</li>
       <li>One <Tok name="--gds-text-heading-1" /> per page; <Tok name="--gds-text-heading-3" /> is never a page's primary heading.</li>
-      <li>Nothing below <Tok name="--gds-text-caption" /> (12px).</li>
       <li>Links always carry an underline — colour alone is not an affordance.</li>
     </ul>
   </Section>

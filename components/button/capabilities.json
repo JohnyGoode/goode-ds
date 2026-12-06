@@ -2,7 +2,7 @@
   "$schema": "../capabilities.schema.json",
   "id": "button",
   "name": "Button",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "summary": "Triggers an action in the current context. Not for navigation — use a link.",
   "element": "button",
   "class": "gds-button",
@@ -10,20 +10,37 @@
   "axes": {
     "variant": {
       "attribute": "data-variant",
-      "values": ["primary", "secondary"],
+      "values": [
+        "primary",
+        "secondary"
+      ],
       "default": "primary",
       "description": "Emphasis. primary = the main action of a region; secondary = everything else."
     },
     "size": {
       "attribute": "data-size",
-      "values": ["s", "m", "l"],
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
       "default": "m",
       "description": "Height 32 / 40 / 48. Prefer l on touch-first layouts."
     }
   },
-  "states": ["rest", "hover", "pressed", "focus-visible", "disabled"],
+  "states": [
+    "rest",
+    "hover",
+    "pressed",
+    "focus-visible",
+    "disabled"
+  ],
   "slots": {
-    "label": { "required": true, "content": "text", "description": "A verb or verb phrase. One line." }
+    "label": {
+      "required": true,
+      "content": "text",
+      "description": "A verb or verb phrase. One line."
+    }
   },
   "constraints": [
     "At most one primary button per view region.",
@@ -33,7 +50,10 @@
   "a11y": {
     "role": "button",
     "name": "The visible label.",
-    "keyboard": ["Enter", "Space"],
+    "keyboard": [
+      "Enter",
+      "Space"
+    ],
     "spec": "button-a11y.md"
   }
 }

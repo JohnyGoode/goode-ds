@@ -8,6 +8,14 @@ const LENGTHS =
   '/^(margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left|border-radius|border(-(top|right|bottom|left|block|inline)(-start|-end)?)?(-width)?|outline(-width|-offset)?|font-size|line-height|letter-spacing|text-underline-offset|box-shadow)/';
 
 export default {
+  overrides: [
+    {
+      // @font-face descriptors name a font and a weight range by definition — the one place a
+      // family name and numeric weights are written. Everything else still reads tokens.
+      files: ['styles/fonts.css'],
+      rules: { 'declaration-property-value-allowed-list': null },
+    },
+  ],
   rules: {
     'color-no-hex': true,
     'color-named': 'never',

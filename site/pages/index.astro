@@ -21,8 +21,9 @@ const tokenCount = Object.keys(tokens).length;
 >
   <Section id="inside" title="What's inside">
     <p>
-      The visual language is not defined yet: every value is a neutral placeholder. The structure is final — swap the values in
-      <code class="tok">tokens/src</code> and the whole system follows.
+      Colour comes from a white watch dial with blue print: the dial white is the canvas, the ink is the text. Headings speak in the
+      device's own font, everything you read in IBM Plex Mono. Shape and motion are still neutral placeholders. Every value lives in <code class="tok">tokens/src</code> — change it there
+      and the whole system follows.
     </p>
     <div class="docs-cards">
       <a class="docs-card" href={url('foundations/colors/')}>
@@ -34,11 +35,11 @@ const tokenCount = Object.keys(tokens).length;
         <span>Framework-agnostic CSS with a machine-readable contract per component.</span>
       </a>
       <a class="docs-card" href={url('tokens.json')}>
-        <strong>tokens.json</strong>
+        <strong class="docs-card-file">tokens.json</strong>
         <span>Every token resolved per theme, with hex fallbacks — for tools and Figma.</span>
       </a>
       <a class="docs-card" href={url('llms.txt')}>
-        <strong>llms.txt</strong>
+        <strong class="docs-card-file">llms.txt</strong>
         <span>The index an LLM or an agent reads first.</span>
       </a>
     </div>

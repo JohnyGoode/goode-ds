@@ -90,7 +90,7 @@ function declarations(t, value = t.value) {
         [`${name}-font-size`, dimension(value.fontSize, { rem: true })],
         [`${name}-font-weight`, plain(value.fontWeight)],
         [`${name}-line-height`, plain(value.lineHeight)],
-        [`${name}-letter-spacing`, dimension(value.letterSpacing)],
+        [`${name}-letter-spacing`, dimension(value.letterSpacing, { rem: true })],
         [name, `var(${name}-font-weight) var(${name}-font-size)/var(${name}-line-height) var(${name}-font-family)`],
       ];
     }

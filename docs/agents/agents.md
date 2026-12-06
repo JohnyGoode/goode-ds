@@ -21,7 +21,8 @@ docs — `CLAUDE.md`, `AGENTS.md` and `.claude/{rules,skills,commands,agents}` a
 | `tokens/contrast.json` | Colour pairs the build gate checks in every theme | yes |
 | `tokens/generated/` | `tokens.css` + `tokens.json` | **never** — `npm run tokens:build` |
 | `components/<id>/` | `<id>.css` · `<id>.md` (spec) · `<id>-a11y.md` · `capabilities.json` | yes, together |
-| `styles/` | `gds.css` (bundle + layer order) · `base.css` (opt-in page defaults) | yes |
+| `styles/` | `gds.css` (bundle + layer order) · `fonts.css` (`@font-face`, metric-matched fallbacks) · `base.css` (opt-in page defaults) | yes |
+| `fonts/ibm-plex-mono/` | IBM's official Plex Mono variable WOFF2 + `OFL.txt` | **never** — vendor files, unmodified |
 | `site/` | Astro docs site (`srcDir`): pages, layout, docs-only components, `styles/docs.css` | yes |
 | `tools/` | Repo checks (`validate-capabilities.mjs`) | yes |
 | `docs/adr/` | Architecture decisions — read before changing a structural rule | append-only |
@@ -33,7 +34,7 @@ docs — `CLAUDE.md`, `AGENTS.md` and `.claude/{rules,skills,commands,agents}` a
 |---|---|---|
 | `token-usage` | always | No literal design values — every value is a `--gds-*` token. Missing token → propose one, don't improvise. |
 | `color` | always | Components read semantic roles; one name, a value per theme; contrast pairs are a gate. |
-| `typography` | always | Whole text styles only; rem sizes; ≥ 12px; links underlined. |
+| `typography` | always | System font for headings, Plex Mono for reading; whole styles; optical weights; 64ch; ≥ 12px. |
 | `motion` | always | `var(--gds-motion-*)` only; transform/opacity for movement; reduced motion lives in the token. |
 | `workflow` | always | Session lifecycle, git discipline, the done-checklist. |
 | `component-authoring` | `components/**`, `styles/**` | File layout, class + data-attribute API, private hooks, layers, contract in the same change. |
