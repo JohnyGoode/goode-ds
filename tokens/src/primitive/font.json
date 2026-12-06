@@ -3,19 +3,22 @@
     "$description": "Primitive type values. Consumed only through the text styles in semantic/typography.json and the weight roles in semantic/weight*.json.",
     "family": {
       "$type": "fontFamily",
-      "system": {
+      "accent": {
         "$value": [
+          "Manrope",
+          "gds-accent-fallback-helvetica",
+          "gds-accent-fallback-segoe",
+          "gds-accent-fallback-roboto",
+          "gds-accent-fallback-arial",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
           "Roboto",
           "Noto Sans",
-          "Helvetica Neue",
-          "Arial",
           "system-ui",
           "sans-serif"
         ],
-        "$description": "Headings — the platform UI font (SF Pro, Segoe UI, Roboto), nothing to load. Named faces come before system-ui, which can resolve to a font with poor Cyrillic on CJK-locale systems."
+        "$description": "Headings — Manrope (variable 200–800, self-hosted, styles/fonts.css): a geometric grotesque that sits with Plex Mono's open, engineered shapes. The gds-accent-fallback-* faces are local sans fonts metric-matched to Manrope, so headings don't jump when it loads."
       },
       "mono": {
         "$value": [

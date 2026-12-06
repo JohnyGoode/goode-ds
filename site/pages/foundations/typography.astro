@@ -19,7 +19,7 @@ const reading = [
 
 <Docs
   title="Typography"
-  description="Headings in the platform's system font; everything you read in IBM Plex Mono. Sizes and tracking are rem."
+  description="Headings in Manrope, the accent face; everything you read in IBM Plex Mono. Sizes and tracking are rem."
   sections={[
     { id: 'families', label: 'Families' },
     { id: 'reading', label: 'Reading' },
@@ -29,12 +29,12 @@ const reading = [
     { id: 'rules', label: 'Rules' },
   ]}
 >
-  <Section id="families" title="Families" lede="Two voices: the device's own UI font for structure, a precise monospace for reading — the dial and its scale.">
+  <Section id="families" title="Families" lede="Two voices: a refined geometric grotesque for structure, a precise monospace for reading — the dial and its scale.">
     <div class="docs-cards">
       <div class="docs-family">
-        <span class="docs-specimen-label">Headings · <Tok name="--gds-font-family-system" /></span>
-        <p class="docs-family-sample" style="font: var(--gds-text-heading-1)" lang="ru">Двенадцать стульев</p>
-        <span>SF Pro on Apple, Segoe UI on Windows, Roboto on Android. Nothing to download.</span>
+        <span class="docs-specimen-label">Headings · <Tok name="--gds-font-family-accent" /></span>
+        <p class="docs-family-sample" style="font: var(--gds-text-heading-1); letter-spacing: var(--gds-text-heading-1-letter-spacing)" lang="ru">Двенадцать стульев</p>
+        <span>Manrope, variable 200–800, with full Cyrillic. Self-hosted, OFL — 38 KB for a Russian page, every weight.</span>
       </div>
       <div class="docs-family">
         <span class="docs-specimen-label">Text · <Tok name="--gds-font-family-mono" /></span>
@@ -46,10 +46,11 @@ const reading = [
       {families.map((f) => <li><Tok name={f.cssVar} /> <span>{(f.value as string[]).join(', ')}</span></li>)}
     </ul>
     <p>
-      Plex arrives as IBM's own split WOFF2 files; a page downloads only the subsets its characters need. Plain Russian text takes Latin and Cyrillic
+      Both faces are self-hosted and split by script; a page downloads only the subsets its characters need. Manrope takes 24 KB for Latin
+      and 14 KB for Cyrillic, every weight. Plex arrives as IBM's own split WOFF2 files. Plain Russian text takes Latin and Cyrillic
       — 62 KB for every weight. The ruble sign adds the Latin Extended subset (24 KB), № and arrows the symbols subset (22 KB), italic its own set on
-      first use. Until Plex arrives, <code>gds-mono-fallback-*</code> faces draw a local monospace — PT Mono on macOS first — scaled to Plex's 0.6 em cell
-      and line box, so nothing reflows on swap.
+      first use. Until they arrive, <code>gds-accent-fallback-*</code> and <code>gds-mono-fallback-*</code> faces draw local fonts — Helvetica Neue and
+      PT Mono on macOS first — metric-matched to Manrope and Plex, so nothing jumps on swap.
     </p>
   </Section>
 
@@ -137,10 +138,10 @@ const reading = [
   <Section id="rules" title="Rules">
     <ul>
       <li>Always set a whole text style — never a font size alone. Set the style's tracking where it has one.</li>
-      <li>Headings in <Tok name="--gds-font-family-system" />; body, labels, captions and code in <Tok name="--gds-font-family-mono" />.</li>
+      <li>Headings in <Tok name="--gds-font-family-accent" />; body, labels, captions and code in <Tok name="--gds-font-family-mono" />.</li>
       <li>Weights come from <Tok name="--gds-weight-text" /> and its siblings — never a raw number.</li>
       <li>Emphasis with <code>&lt;strong&gt;</code>; italic only for titles. Body measure 64ch; never justify mono text.</li>
-      <li>Nothing below <Tok name="--gds-text-caption" /> (12px). Tracking: 0 from 15px, +0.02em at 12–13px, +0.01em on labels, +0.06em on capitals.</li>
+      <li>Nothing below <Tok name="--gds-text-caption" /> (12px). Mono tracking: 0 from 15px, +0.02em at 12–13px, +0.01em on labels, +0.06em on capitals. Headings tighten as they grow: display −0.02em, heading-1 −0.015em, heading-2 −0.01em.</li>
       <li>One <Tok name="--gds-text-heading-1" /> per page; <Tok name="--gds-text-heading-3" /> is never a page's primary heading.</li>
       <li>Links always carry an underline — colour alone is not an affordance.</li>
     </ul>

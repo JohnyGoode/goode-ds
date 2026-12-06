@@ -7,6 +7,9 @@ Components carry their own semver in their spec; this file records changes acros
 
 ### Changed
 
+- Headings (display, heading-1…3) in **Manrope**, the accent face (ADR 0006): Medium 500, SemiBold
+  600 at heading-3, tracking tightening with size (−0.02em → 0). **Breaking:** `font.family.system` /
+  `--gds-font-family-system` is removed — use `font.family.accent`. New role `weight.subheading`.
 - Palette built around the owner's reference — a white watch dial with blue print. `grey.50` is
   the sampled dial white (`#f0f2f4`, the light canvas), `blue.800` the sampled dial ink
   (`#1d3658`, primary text). The `accent` primitive ramp is now `blue`; shadows and the light
@@ -25,6 +28,9 @@ Components carry their own semver in their spec; this file records changes acros
 
 ### Added
 
+- Manrope variable WOFF2 subsets (latin, latin-ext, cyrillic, cyrillic-ext, greek, vietnamese,
+  symbols) built from the official font, with per-weight metric-matched fallback faces (Helvetica
+  Neue, Arial, Segoe UI, Roboto). The docs preload the Latin subset; fonts are never inlined into CSS.
 - Weight roles (`weight.text`, `text-small`, `label`, `strong`, `heading`) and a polarity weight
   for labels on the accent surface (`weight.on-accent.label`); greyscale antialiasing in dark only.
 - `styles/fonts.css`: Plex Mono `@font-face` by unicode-range, plus metric-matched fallback faces

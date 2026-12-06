@@ -1,6 +1,6 @@
 # 0005. Typography: system font for headings, IBM Plex Mono for reading
 
-- Status: Accepted (owner's direction; final sign-off pending)
+- Status: Accepted; the headings part is superseded by 0006 (Manrope)
 - Date: 2026-12-06
 
 ## Context

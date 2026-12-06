@@ -8,4 +8,6 @@ export default defineConfig({
   srcDir: './site',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
+  // Never inline fonts as data URIs into the render-blocking CSS, however small the subset.
+  vite: { build: { assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined) } },
 });

@@ -260,6 +260,7 @@ html {
 .docs-section h2 {
   margin: 0;
   font: var(--gds-text-heading-2);
+  letter-spacing: var(--gds-text-heading-2-letter-spacing);
 }
 
 .docs-section h3 {
