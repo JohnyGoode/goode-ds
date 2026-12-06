@@ -1,44 +1,44 @@
 {
   "color": {
     "$type": "color",
-    "$description": "Semantic colour roles, light theme. Every value aliases a primitive. color.dark.json must define exactly the same names.",
+    "$description": "Semantic colour roles, light theme — the white dial: dial-white canvas, dial-ink text. Every value aliases a primitive. color.dark.json must define exactly the same names.",
     "text": {
-      "primary": { "$value": "{color.grey.950}", "$description": "Body copy and headings." },
+      "primary": { "$value": "{color.blue.800}", "$description": "Body copy and headings — the dial ink." },
       "secondary": { "$value": "{color.grey.700}", "$description": "Supporting copy." },
       "tertiary": { "$value": "{color.grey.500}", "$description": "Meta and non-essential copy. Not for body text." },
       "disabled": { "$value": "{color.grey.400}" },
       "inverse": { "$value": "{color.grey.50}", "$description": "Text on inverse surfaces." },
-      "accent": { "$value": "{color.accent.600}", "$description": "Links and accent copy." },
-      "danger": { "$value": "{color.red.600}" },
+      "accent": { "$value": "{color.blue.600}", "$description": "Links and accent copy — a brighter cobalt than the ink, always underlined." },
+      "danger": { "$value": "{color.red.700}" },
       "success": { "$value": "{color.green.700}" },
-      "on-accent": { "$value": "{color.white}", "$description": "Text and icons on bg.accent." }
+      "on-accent": { "$value": "{color.grey.50}", "$description": "Text and icons on bg.accent — dial white on ink." }
     },
     "bg": {
-      "canvas": { "$value": "{color.white}", "$description": "The page." },
-      "surface": { "$value": "{color.grey.50}", "$description": "Cards and grouped content on the canvas." },
+      "canvas": { "$value": "{color.grey.50}", "$description": "The page — the dial white." },
+      "surface": { "$value": "{color.white}", "$description": "Cards and grouped content on the canvas." },
       "surface-raised": { "$value": "{color.white}", "$description": "Floating layers: menus, popovers, sheets." },
       "subtle": { "$value": "{color.grey.100}" },
-      "inverse": { "$value": "{color.grey.950}" },
-      "neutral": { "$value": "{color.grey.100}", "$description": "Secondary controls at rest." },
-      "neutral-hover": { "$value": "{color.grey.200}" },
-      "neutral-pressed": { "$value": "{color.grey.300}" },
-      "accent": { "$value": "{color.accent.600}", "$description": "Primary controls at rest." },
-      "accent-hover": { "$value": "{color.accent.700}" },
-      "accent-pressed": { "$value": "{color.accent.800}" },
+      "inverse": { "$value": "{color.blue.800}" },
+      "neutral": { "$value": "{color.grey.200}", "$description": "Secondary controls at rest." },
+      "neutral-hover": { "$value": "{color.grey.300}" },
+      "neutral-pressed": { "$value": "{color.grey.400}" },
+      "accent": { "$value": "{color.blue.800}", "$description": "Primary controls at rest — the dial ink." },
+      "accent-hover": { "$value": "{color.blue.700}" },
+      "accent-pressed": { "$value": "{color.blue.900}" },
       "danger-subtle": { "$value": "{color.red.50}" },
       "success-subtle": { "$value": "{color.green.50}" },
       "disabled": { "$value": "{color.grey.100}" },
-      "overlay": { "$value": "{color.alpha.black-40}", "$description": "Scrim behind modal layers." }
+      "overlay": { "$value": "{color.alpha.ink-40}", "$description": "Scrim behind modal layers." }
     },
     "border": {
       "default": { "$value": "{color.grey.200}", "$description": "Dividers and decorative outlines." },
       "strong": { "$value": "{color.grey.500}", "$description": "Outlines that identify a control (3:1)." },
-      "focus": { "$value": "{color.accent.500}", "$description": "Focus ring." },
+      "focus": { "$value": "{color.blue.600}", "$description": "Focus ring." },
       "danger": { "$value": "{color.red.500}" }
     },
     "shadow": {
-      "soft": { "$value": "{color.alpha.black-10}" },
-      "strong": { "$value": "{color.alpha.black-20}" }
+      "soft": { "$value": "{color.alpha.ink-8}" },
+      "strong": { "$value": "{color.alpha.ink-16}" }
     }
   }
 }

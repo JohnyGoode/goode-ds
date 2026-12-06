@@ -7,7 +7,9 @@ not here. This file is what comes next.
 
 | Item | State | Notes |
 |---|---|---|
-| Visual language — palette, typeface, shape, motion character | **Next** | All current values are neutral placeholders |
+| Palette | Done | grey and blue around the reference: dial white (canvas) and dial ink (text); red/green status ramps still neutral |
+| Typeface — accent + body | **Next** | Open-licensed, with Cyrillic; candidates shown to the owner |
+| Shape and motion character | Planned | Radius and motion values are still neutral placeholders |
 | Brand typeface + `@font-face` | Planned | Replace the system stack in `primitive/font.json` |
 | Figma Variables ↔ `tokens/src` sync | Planned | Export script + drift check, once the Figma library exists |
 | Icon set (`icons/` + Icon component) | Planned | SVG sources, one size grid |

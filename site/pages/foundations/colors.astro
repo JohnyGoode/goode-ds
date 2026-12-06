@@ -5,7 +5,8 @@ import Tok from '../../components/Tok.astro';
 import { group, tokens, THEMES } from '../../lib/tokens';
 import contrast from '../../../tokens/contrast.json';
 
-const ramps = ['grey', 'accent', 'red', 'green'].map((name) => ({ name, steps: group(`color.${name}`) }));
+const ramps = ['grey', 'blue', 'red', 'green'].map((name) => ({ name, steps: group(`color.${name}`) }));
+const anchors = Object.entries(tokens).filter(([, t]) => t.tier === 'primitive' && t.description?.startsWith('Anchor:')).map(([name, t]) => ({ name, ...t }));
 const extras = [...group('color.white'), ...group('color.black'), ...group('color.alpha')];
 const roles = ['text', 'bg', 'border', 'shadow'].map((name) => ({ name, list: group(`color.${name}`) }));
 
@@ -68,7 +69,18 @@ const pairs = contrast.pairs.map((p) => ({
     }
   </Section>
 
-  <Section id="primitives" title="Primitives" lede="Placeholder OKLCH ramps. Never used by a component directly — only through a role.">
+  <Section id="primitives" title="Primitives" lede="OKLCH ramps. grey and blue are built around two colours sampled from the reference — a white watch dial with blue print. Never used by a component directly — only through a role.">
+    <ul class="docs-points">
+      {
+        anchors.map((a) => (
+          <li>
+            <span class="docs-role"><span class="docs-swatch-chip" style={`background-color: var(${a.cssVar})`} /></span>
+            <Tok name={a.cssVar} />
+            <span>{a.hex} — {a.description?.replace('Anchor: ', '')}</span>
+          </li>
+        ))
+      }
+    </ul>
     {
       ramps.map((r) => (
         <>

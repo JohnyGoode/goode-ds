@@ -5,6 +5,14 @@ Components carry their own semver in their spec; this file records changes acros
 
 ## [Unreleased]
 
+### Changed
+
+- Palette built around the owner's reference — a white watch dial with blue print. `grey.50` is
+  the sampled dial white (`#f0f2f4`, the light canvas), `blue.800` the sampled dial ink
+  (`#1d3658`, primary text). The `accent` primitive ramp is now `blue`; shadows and the light
+  scrim are tinted with the ink (`alpha.ink-*`). Dark theme = the blue dial: navy canvas,
+  dial-white text, a white primary control. All 28 contrast pairs pass (ink on dial white 10.9:1).
+
 ### Added
 
 - Token pipeline: DTCG 2025.10 sources in three tiers (primitive · semantic · component),

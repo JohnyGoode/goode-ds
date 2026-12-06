@@ -33,11 +33,15 @@ Format: DTCG 2025.10 (`$value`, `$type`, `$description`; aliases `{group.token}`
 5. `npm run check`, then look at the Colors / Typography / Spacing pages in both themes.
 6. `CHANGELOG.md` → Unreleased: what changed and why.
 
-## Setting the palette
+## The palette
 
-The ramps are placeholders. Replace the OKLCH components step by step (L falls 0.985 → 0.22 across
-50–950). Keep chroma inside sRGB: `tokens.json` marks an out-of-gamut colour with
-`"outOfGamut": true`. Then re-point the semantic roles if a step no longer passes contrast.
+`grey` and `blue` are built around two anchors sampled from the owner's reference (a white watch
+dial with blue print): `grey.50` = the dial white (light canvas), `blue.800` = the dial ink (light
+primary text). An anchor carries `Anchor:` in its `$description`, and the Colors page lists it —
+never move an anchor without the owner. Other steps can be retuned: L falls from the anchor
+outwards, chroma stays inside sRGB (`tokens.json` marks an out-of-gamut colour with
+`"outOfGamut": true`). After any change, re-run the contrast gate and re-point a role whose pair
+no longer passes. `red` and `green` are neutral status ramps, not yet tuned to the brand.
 
 ## Renaming or removing
 

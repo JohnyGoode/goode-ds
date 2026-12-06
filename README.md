@@ -4,7 +4,8 @@ A personal design system: [DTCG](https://www.designtokens.org/) tokens in three 
 framework-agnostic component CSS with a machine-readable contract per component, and an
 [Astro](https://astro.build) docs site.
 
-> **Status:** structure in place, visual language not yet — every value is a neutral placeholder.
+> **Status:** structure in place. Colour is set — built around a white watch dial with blue print.
+> Typeface, shape and motion are still neutral placeholders.
 
 Docs: <https://johnygoode.github.io/goode-ds/> — redeployed on every push to `main`.
 
