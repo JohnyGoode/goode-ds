@@ -16,5 +16,5 @@ Components carry their own semver in their spec; this file records changes acros
 - Docs site on Astro: overview, Colors, Typography, Spacing & shape, Elevation, Motion, Button,
   `llms.txt`, `tokens.json`, light/dark/auto theme switch.
 - Gates: `tokens:validate`, `tokens:check`, `lint:css` (Stylelint token rules),
-  `capabilities:validate`; pre-commit hook; CI; manual GitHub Pages deploy.
+  `capabilities:validate`; pre-commit hook; CI; GitHub Pages deploy on every push to `main`.
 - Agent docs: `AGENTS.md` / `CLAUDE.md`, rules, skills, `/sync`, spec and a11y reviewers; ADRs.

@@ -6,7 +6,7 @@ framework-agnostic component CSS with a machine-readable contract per component,
 
 > **Status:** structure in place, visual language not yet — every value is a neutral placeholder.
 
-Docs: <https://johnygoode.github.io/goode-ds/> (once GitHub Pages is enabled)
+Docs: <https://johnygoode.github.io/goode-ds/> — redeployed on every push to `main`.
 
 ## Structure
 

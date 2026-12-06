@@ -66,4 +66,5 @@ npm run build                  # tokens:build + astro build
 npm run dev                    # http://localhost:4321/goode-ds/
 ```
 
-CI runs `npm run check` and the site build on every push and PR.
+CI runs `npm run check` and the site build on every push and PR. Every push to `main` also
+redeploys the docs to https://johnygoode.github.io/goode-ds/ — so `main` is always publishable.

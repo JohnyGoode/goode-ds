@@ -23,12 +23,11 @@ delete older ones (git keeps history).
   `tokens.json`), agent docs (rules, skills, `/sync`, reviewers), ADRs 0001–0004, CI.
 - Decisions (owner): separate repo from the portfolio; Astro for the docs site; working name
   `goode-ds`.
-- GitHub Pages deploy workflow exists but runs manually until Pages is enabled in the repo
-  settings.
+- GitHub Pages enabled (source: GitHub Actions, owner's go); the deploy workflow runs on every
+  push to `main`. Docs: https://johnygoode.github.io/goode-ds/
 
 **Next**
 
 1. Define the visual language: palette, typeface, radius character, motion character — then
    replace the placeholders.
-2. Enable GitHub Pages and switch the deploy workflow to run on push.
-3. Button: icon slot; then Link and Icon.
+2. Button: icon slot; then Link and Icon.
