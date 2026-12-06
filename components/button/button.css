@@ -11,6 +11,8 @@
     --_height: var(--gds-button-height-m);
     --_padding: var(--gds-button-padding-inline-m);
     --_label: var(--gds-button-label-m);
+    --_tracking: var(--gds-button-label-m-letter-spacing);
+    --_weight: var(--gds-weight-on-accent-label);
     --_bg: var(--gds-color-bg-accent);
     --_bg-hover: var(--gds-color-bg-accent-hover);
     --_bg-pressed: var(--gds-color-bg-accent-pressed);
@@ -30,6 +32,9 @@
     background-color: var(--_bg);
     color: var(--_fg);
     font: var(--_label);
+    /* After the shorthand: the label style's tracking, and the weight for this surface's polarity. */
+    font-weight: var(--_weight);
+    letter-spacing: var(--_tracking);
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -62,6 +67,7 @@
     --_bg-hover: var(--gds-color-bg-neutral-hover);
     --_bg-pressed: var(--gds-color-bg-neutral-pressed);
     --_fg: var(--gds-color-text-primary);
+    --_weight: var(--gds-weight-label);
   }
 
   /* Sizes */
@@ -69,12 +75,14 @@
     --_height: var(--gds-button-height-s);
     --_padding: var(--gds-button-padding-inline-s);
     --_label: var(--gds-button-label-s);
+    --_tracking: var(--gds-button-label-s-letter-spacing);
   }
 
   .gds-button[data-size="l"] {
     --_height: var(--gds-button-height-l);
     --_padding: var(--gds-button-padding-inline-l);
     --_label: var(--gds-button-label-l);
+    --_tracking: var(--gds-button-label-l-letter-spacing);
   }
 
   /* Disabled — after the variants, so it wins at equal specificity. */
@@ -84,6 +92,7 @@
     --_bg-hover: var(--gds-color-bg-disabled);
     --_bg-pressed: var(--gds-color-bg-disabled);
     --_fg: var(--gds-color-text-disabled);
+    --_weight: var(--gds-weight-label);
 
     cursor: not-allowed;
   }

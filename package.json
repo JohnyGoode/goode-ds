@@ -6,6 +6,8 @@
   "type": "module",
   "exports": {
     "./gds.css": "./styles/gds.css",
+    "./fonts.css": "./styles/fonts.css",
+    "./base.css": "./styles/base.css",
     "./tokens.css": "./tokens/generated/tokens.css",
     "./tokens.json": "./tokens/generated/tokens.json",
     "./components/*": "./components/*"

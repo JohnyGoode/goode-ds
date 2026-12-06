@@ -25,64 +25,64 @@
       "100": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.93, 0.005, 262]
+          "components": [0.93, 0.006, 258]
         }
       },
       "200": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.89, 0.007, 262]
+          "components": [0.89, 0.008, 258]
         }
       },
       "300": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.83, 0.01, 262]
+          "components": [0.83, 0.012, 258]
         }
       },
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.74, 0.014, 262]
+          "components": [0.74, 0.02, 258]
         }
       },
       "500": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.62, 0.018, 262]
+          "components": [0.62, 0.03, 258]
         }
       },
       "600": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.53, 0.02, 262]
+          "components": [0.53, 0.036, 258]
         }
       },
       "700": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.45, 0.022, 262]
+          "components": [0.45, 0.04, 258]
         }
       },
       "800": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.37, 0.022, 262]
+          "components": [0.37, 0.04, 258]
         }
       },
       "900": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.29, 0.02, 262]
+          "components": [0.29, 0.036, 258]
         }
       },
       "950": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.21, 0.018, 262]
+          "components": [0.21, 0.03, 258]
         }
       },
-      "$description": "Cool steel neutrals, hue 262, chroma rising slightly towards the mid tones so they sit with the blue."
+      "$description": "Ink-tinted neutrals, hue 258: surfaces (50–300) stay near-neutral, text steps (400–950) carry a diluted ink so every text colour reads as one print colour."
     },
     "blue": {
       "50": {
@@ -332,6 +332,20 @@
           "colorSpace": "oklch",
           "components": [0, 0, 0],
           "alpha": 0.6
+        }
+      },
+      "white-8": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.08
+        }
+      },
+      "white-16": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.16
         }
       }
     }

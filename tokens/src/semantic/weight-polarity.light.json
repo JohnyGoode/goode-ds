@@ -1,0 +1,9 @@
+{
+  "weight": {
+    "on-accent": {
+      "$type": "fontWeight",
+      "$description": "Labels on bg.accent, light theme: dial-white text on ink. Light-on-dark renders heavier, so one step lighter than weight.label.",
+      "label": { "$value": "{font.weight.450}" }
+    }
+  }
+}

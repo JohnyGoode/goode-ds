@@ -5,6 +5,7 @@
  */
 @layer gds.tokens, gds.base, gds.components;
 
+@import "./fonts.css";
 @import "../tokens/generated/tokens.css";
 @import "./base.css";
 @import "../components/button/button.css";

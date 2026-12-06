@@ -3,42 +3,105 @@
     "$type": "color",
     "$description": "Semantic colour roles, dark theme — the blue dial: deep-navy canvas, dial-white text, a white primary control. Same names as color.light.json — only the aliases differ.",
     "text": {
-      "primary": { "$value": "{color.grey.50}", "$description": "The dial white." },
-      "secondary": { "$value": "{color.grey.300}" },
-      "tertiary": { "$value": "{color.grey.400}" },
-      "disabled": { "$value": "{color.grey.600}" },
-      "inverse": { "$value": "{color.blue.800}" },
-      "accent": { "$value": "{color.blue.300}" },
-      "danger": { "$value": "{color.red.400}" },
-      "success": { "$value": "{color.green.400}" },
-      "on-accent": { "$value": "{color.blue.800}", "$description": "Dial ink on the white primary control." }
+      "primary": {
+        "$value": "{color.grey.100}",
+        "$description": "Slightly softer than the dial white — pure white on deep navy vibrates."
+      },
+      "secondary": {
+        "$value": "{color.grey.300}"
+      },
+      "tertiary": {
+        "$value": "{color.grey.400}"
+      },
+      "disabled": {
+        "$value": "{color.grey.500}"
+      },
+      "inverse": {
+        "$value": "{color.blue.800}"
+      },
+      "accent": {
+        "$value": "{color.blue.300}"
+      },
+      "danger": {
+        "$value": "{color.red.400}"
+      },
+      "success": {
+        "$value": "{color.green.400}"
+      },
+      "on-accent": {
+        "$value": "{color.blue.800}",
+        "$description": "Dial ink on the white primary control."
+      }
     },
     "bg": {
-      "canvas": { "$value": "{color.blue.950}" },
-      "surface": { "$value": "{color.blue.900}" },
-      "surface-raised": { "$value": "{color.blue.800}" },
-      "subtle": { "$value": "{color.blue.900}" },
-      "inverse": { "$value": "{color.grey.50}" },
-      "neutral": { "$value": "{color.blue.800}" },
-      "neutral-hover": { "$value": "{color.blue.700}" },
-      "neutral-pressed": { "$value": "{color.blue.600}" },
-      "accent": { "$value": "{color.grey.50}", "$description": "Primary controls invert: dial white on the navy canvas." },
-      "accent-hover": { "$value": "{color.grey.200}" },
-      "accent-pressed": { "$value": "{color.grey.300}" },
-      "danger-subtle": { "$value": "{color.red.950}" },
-      "success-subtle": { "$value": "{color.green.950}" },
-      "disabled": { "$value": "{color.blue.900}" },
-      "overlay": { "$value": "{color.alpha.black-60}" }
+      "canvas": {
+        "$value": "{color.blue.950}"
+      },
+      "surface": {
+        "$value": "{color.blue.900}"
+      },
+      "surface-raised": {
+        "$value": "{color.blue.800}"
+      },
+      "subtle": {
+        "$value": "{color.alpha.white-8}"
+      },
+      "inverse": {
+        "$value": "{color.grey.50}"
+      },
+      "neutral": {
+        "$value": "{color.blue.800}"
+      },
+      "neutral-hover": {
+        "$value": "{color.blue.700}"
+      },
+      "neutral-pressed": {
+        "$value": "{color.blue.600}"
+      },
+      "accent": {
+        "$value": "{color.grey.50}",
+        "$description": "Primary controls invert: dial white on the navy canvas."
+      },
+      "accent-hover": {
+        "$value": "{color.grey.200}"
+      },
+      "accent-pressed": {
+        "$value": "{color.grey.300}"
+      },
+      "danger-subtle": {
+        "$value": "{color.red.950}"
+      },
+      "success-subtle": {
+        "$value": "{color.green.950}"
+      },
+      "disabled": {
+        "$value": "{color.alpha.white-8}"
+      },
+      "overlay": {
+        "$value": "{color.alpha.black-60}"
+      }
     },
     "border": {
-      "default": { "$value": "{color.blue.800}" },
-      "strong": { "$value": "{color.grey.500}" },
-      "focus": { "$value": "{color.blue.300}" },
-      "danger": { "$value": "{color.red.400}" }
+      "default": {
+        "$value": "{color.blue.800}"
+      },
+      "strong": {
+        "$value": "{color.grey.500}"
+      },
+      "focus": {
+        "$value": "{color.blue.300}"
+      },
+      "danger": {
+        "$value": "{color.red.400}"
+      }
     },
     "shadow": {
-      "soft": { "$value": "{color.alpha.black-40}" },
-      "strong": { "$value": "{color.alpha.black-60}" }
+      "soft": {
+        "$value": "{color.alpha.black-40}"
+      },
+      "strong": {
+        "$value": "{color.alpha.black-60}"
+      }
     }
   }
 }

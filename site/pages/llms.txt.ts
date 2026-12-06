@@ -12,7 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const text = `# goode-ds
 
-> A personal design system: DTCG tokens (primitive → semantic → component), framework-agnostic component CSS with a machine-readable contract per component, and this docs site. Every CSS custom property is prefixed --gds-. Colour is built around a white watch dial with blue print (canvas = dial white, text = dial ink); type, shape and motion values are still placeholders.
+> A personal design system: DTCG tokens (primitive → semantic → component), framework-agnostic component CSS with a machine-readable contract per component, and this docs site. Every CSS custom property is prefixed --gds-. Colour is built around a white watch dial with blue print (canvas = dial white, text = dial ink); headings use the system font and all reading text IBM Plex Mono (self-hosted, metric-matched fallbacks, optical weights per theme); shape and motion values are still placeholders.
 
 Tokens: ${Object.entries(tiers).map(([tier, n]) => `${n} ${tier}`).join(', ')}. Themes: light, dark (data-theme attribute; OS preference by default).
 

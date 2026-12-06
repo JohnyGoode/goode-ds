@@ -1,17 +1,17 @@
 ---
 id: button
 name: Button
-version: 0.1.0
+version: 0.1.1
 status: draft
 summary: Triggers an action in the current context. Not for navigation — use a link.
 figma: null
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Button
 
-> Reference component: the structure every other component copies. Values are placeholders
-> until the visual language is set.
+> Reference component: the structure every other component copies. Colour and type follow the
+> visual language (dial palette, IBM Plex Mono labels); shape values are still placeholders.
 
 ## 1. Purpose
 
@@ -70,7 +70,7 @@ Contract: [`capabilities.json`](./capabilities.json).
 
 ## 8. Typography
 
-Size s → `var(--gds-button-label-s)` (Label S); m and l → `var(--gds-button-label-m)` / `var(--gds-button-label-l)` (Label M).
+Size s → `var(--gds-button-label-s)` (Label S, 13px), m → `var(--gds-button-label-m)` (Label M, 14px), l → `var(--gds-button-label-l)` (Label L, 15px), each with its tracking. IBM Plex Mono. Weight: primary → `var(--gds-weight-on-accent-label)` (450 light, 550 dark — the label's polarity flips with the theme); secondary and disabled → `var(--gds-weight-label)` (500).
 
 ## 9. Motion
 
@@ -92,4 +92,5 @@ See [`button-a11y.md`](./button-a11y.md).
 
 | Version | Date | Change |
 |---|---|---|
+| 0.1.1 | 2026-12-07 | Labels in IBM Plex Mono through the label styles (13 / 14 / 15px) with their tracking; primary label weight follows polarity; note updated |
 | 0.1.0 | 2026-12-06 | First draft: primary / secondary, sizes s / m / l, placeholder tokens |
