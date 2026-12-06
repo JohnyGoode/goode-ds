@@ -1,0 +1,39 @@
+{
+  "$schema": "../capabilities.schema.json",
+  "id": "button",
+  "name": "Button",
+  "version": "0.1.0",
+  "summary": "Triggers an action in the current context. Not for navigation — use a link.",
+  "element": "button",
+  "class": "gds-button",
+  "css": "button.css",
+  "axes": {
+    "variant": {
+      "attribute": "data-variant",
+      "values": ["primary", "secondary"],
+      "default": "primary",
+      "description": "Emphasis. primary = the main action of a region; secondary = everything else."
+    },
+    "size": {
+      "attribute": "data-size",
+      "values": ["s", "m", "l"],
+      "default": "m",
+      "description": "Height 32 / 40 / 48. Prefer l on touch-first layouts."
+    }
+  },
+  "states": ["rest", "hover", "pressed", "focus-visible", "disabled"],
+  "slots": {
+    "label": { "required": true, "content": "text", "description": "A verb or verb phrase. One line." }
+  },
+  "constraints": [
+    "At most one primary button per view region.",
+    "Disable with the native disabled attribute; use aria-disabled=\"true\" only when the button must stay focusable to explain why it is unavailable.",
+    "A button that navigates is a link: use <a class=\"gds-button\" href> only when the design calls for the button look on navigation."
+  ],
+  "a11y": {
+    "role": "button",
+    "name": "The visible label.",
+    "keyboard": ["Enter", "Space"],
+    "spec": "button-a11y.md"
+  }
+}

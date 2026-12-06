@@ -1,0 +1,16 @@
+---
+// A specimen frame. The component sits centred; a caption names what is shown.
+interface Props {
+  caption?: string;
+  theme?: 'light' | 'dark';
+  layout?: 'row' | 'grid';
+}
+const { caption, theme, layout = 'row' } = Astro.props;
+---
+
+<figure class="docs-canvas-figure">
+  <div class="docs-canvas" data-layout={layout} data-theme={theme}>
+    <slot />
+  </div>
+  {caption && <figcaption class="docs-caption">{caption}</figcaption>}
+</figure>

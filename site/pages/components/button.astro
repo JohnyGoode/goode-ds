@@ -1,0 +1,132 @@
+---
+// Component page — the seven sections, always in this order:
+// Overview · States · Anatomy · Layout · Animation · Usage · Accessibility.
+import Docs from '../../layouts/Docs.astro';
+import Section from '../../components/Section.astro';
+import Canvas from '../../components/Canvas.astro';
+import Tok from '../../components/Tok.astro';
+import { getEntry, render } from 'astro:content';
+import caps from '../../../components/button/capabilities.json';
+
+const spec = await getEntry('components', 'button');
+const a11y = await getEntry('a11y', 'button');
+if (!spec || !a11y) throw new Error('button: spec or a11y spec missing');
+const { Content: A11y } = await render(a11y);
+
+const repo = 'https://github.com/JohnyGoode/goode-ds/blob/main/components/button';
+const variants = caps.axes.variant.values;
+const sizes = caps.axes.size.values;
+const states = [
+  { id: 'rest', label: 'Rest' },
+  { id: 'hover', label: 'Hover' },
+  { id: 'pressed', label: 'Pressed' },
+  { id: 'focus-visible', label: 'Focus visible' },
+  { id: 'disabled', label: 'Disabled' },
+];
+---
+
+<Docs
+  title={spec.data.name}
+  description={spec.data.summary}
+  sections={[
+    { id: 'overview', label: 'Overview' },
+    { id: 'states', label: 'States' },
+    { id: 'anatomy', label: 'Anatomy' },
+    { id: 'layout', label: 'Layout' },
+    { id: 'animation', label: 'Animation' },
+    { id: 'usage', label: 'Usage' },
+    { id: 'accessibility', label: 'Accessibility' },
+  ]}
+>
+  <ul class="docs-meta" slot="meta">
+    <li class="docs-badge">v{spec.data.version}</li>
+    <li class="docs-badge">{spec.data.status}</li>
+    <li class="docs-badge"><a href={`${repo}/button.md`}>spec</a></li>
+    <li class="docs-badge"><a href={`${repo}/capabilities.json`}>capabilities.json</a></li>
+    <li class="docs-badge"><a href={`${repo}/button.css`}>button.css</a></li>
+  </ul>
+
+  <Section id="overview" title="Overview" lede="Two variants by emphasis, three sizes. One primary per view region.">
+    <Canvas caption="variant: primary · secondary">
+      {variants.map((v) => <button type="button" class="gds-button" data-variant={v}>{v === 'primary' ? 'Save changes' : 'Cancel'}</button>)}
+    </Canvas>
+    <Canvas caption="size: s · m · l">
+      {sizes.map((s) => <button type="button" class="gds-button" data-size={s}>Size {s}</button>)}
+    </Canvas>
+    <pre><code>{`<button class="gds-button" data-variant="secondary" data-size="l">Cancel</button>`}</code></pre>
+  </Section>
+
+  <Section id="states" title="States" lede="Hover and pressed are simulated here for a static view; the live buttons above react for real.">
+    {
+      variants.map((v) => (
+        <Canvas layout="grid" caption={`${v}`}>
+          {states.map((s) => (
+            <div class="docs-specimen">
+              <button type="button" class="gds-button" data-variant={v} data-docs-state={s.id} disabled={s.id === 'disabled'} tabindex="-1">
+                Label
+              </button>
+              <span class="docs-specimen-label">{s.label}</span>
+            </div>
+          ))}
+        </Canvas>
+      ))
+    }
+  </Section>
+
+  <Section id="anatomy" title="Anatomy">
+    <Canvas>
+      <button type="button" class="gds-button">Label</button>
+    </Canvas>
+    <ol>
+      <li><strong>Container</strong> — background, radius, focus ring.</li>
+      <li><strong>Label</strong> — a verb or verb phrase, one line, never truncated.</li>
+    </ol>
+  </Section>
+
+  <Section id="layout" title="Layout">
+    <ul class="docs-points">
+      <li><Tok name="--gds-button-height-s" /> <Tok name="--gds-button-height-m" /> <Tok name="--gds-button-height-l" /> <span>minimum height per size</span></li>
+      <li><Tok name="--gds-button-padding-inline-s" /> <Tok name="--gds-button-padding-inline-m" /> <Tok name="--gds-button-padding-inline-l" /> <span>inline padding per size</span></li>
+      <li><Tok name="--gds-button-gap" /> <span>gap between label and a future icon</span></li>
+      <li><Tok name="--gds-button-radius" /> <span>corner radius</span></li>
+      <li><Tok name="--gds-button-label-s" /> <Tok name="--gds-button-label-m" /> <span>text style (s · m and l)</span></li>
+    </ul>
+    <Canvas caption="Sizes side by side — heights 32 · 40 · 48">
+      {sizes.map((s) => <button type="button" class="gds-button" data-variant="secondary" data-size={s}>{s}</button>)}
+    </Canvas>
+  </Section>
+
+  <Section id="animation" title="Animation">
+    <ul class="docs-points">
+      <li><Tok name="--gds-motion-state" /> <span>background and label colour on hover, pressed and disabled. No movement.</span></li>
+    </ul>
+    <p>Reduced motion: handled by the token — no override in the component.</p>
+  </Section>
+
+  <Section id="usage" title="Usage">
+    <div class="docs-do-dont">
+      <div>
+        <h3>✓ Do</h3>
+        <ul>
+          <li>One primary Button per region; the rest secondary.</li>
+          <li>Say what happens: "Save changes", not "OK".</li>
+        </ul>
+      </div>
+      <div>
+        <h3>✕ Don't</h3>
+        <ul>
+          <li>Two primary Buttons side by side.</li>
+          <li>A Button to navigate between pages — use a link.</li>
+        </ul>
+      </div>
+    </div>
+    <Canvas caption="A dialog footer: secondary first, primary last">
+      <button type="button" class="gds-button" data-variant="secondary">Cancel</button>
+      <button type="button" class="gds-button">Save changes</button>
+    </Canvas>
+  </Section>
+
+  <Section id="accessibility" title="Accessibility" lede="Rendered from button-a11y.md — the page cannot drift from the spec.">
+    <A11y />
+  </Section>
+</Docs>

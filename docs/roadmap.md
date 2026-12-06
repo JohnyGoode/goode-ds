@@ -1,0 +1,34 @@
+# Roadmap
+
+Status of shipped components lives in each spec's frontmatter and on the site's overview page —
+not here. This file is what comes next.
+
+## Foundations
+
+| Item | State | Notes |
+|---|---|---|
+| Visual language — palette, typeface, shape, motion character | **Next** | All current values are neutral placeholders |
+| Brand typeface + `@font-face` | Planned | Replace the system stack in `primitive/font.json` |
+| Figma Variables ↔ `tokens/src` sync | Planned | Export script + drift check, once the Figma library exists |
+| Icon set (`icons/` + Icon component) | Planned | SVG sources, one size grid |
+| Adaptive scaling modes (e.g. 100 / 130 / 150%) | Idea | Decide after the type scale is set |
+| Visual regression (Playwright screenshots of the docs pages) | Idea | Once there are 3+ components |
+| Publish to npm + Changesets | Idea | Only if another project outside GitHub installs needs it |
+
+## Components
+
+| Component | State | Notes |
+|---|---|---|
+| Button | Shipped (draft 0.1.0) | Reference implementation; icon slot next |
+| Link | Planned | |
+| Icon | Planned | Needs the icon set |
+| Text field | Planned | |
+| Checkbox · Radio · Switch | Planned | |
+| Card | Planned | |
+| Tag / Chip | Planned | |
+| Dialog · Sheet | Planned | First user of `motion.surface` and `color.bg.overlay` |
+
+## Composition (later)
+
+Patterns (reusable blocks of components) and templates (screens) with a registry for agents —
+after the core components exist.

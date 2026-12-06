@@ -1,0 +1,29 @@
+---
+// Auto follows the OS (prefers-color-scheme); Light / Dark pin <html data-theme>.
+---
+
+<label class="docs-theme">
+  <span class="docs-theme-label">Theme</span>
+  <select class="docs-theme-select" data-theme-select>
+    <option value="auto">Auto</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</label>
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>('[data-theme-select]');
+  if (select) {
+    select.value = localStorage.getItem('gds-theme') ?? 'auto';
+    select.addEventListener('change', () => {
+      const value = select.value;
+      if (value === 'auto') {
+        delete document.documentElement.dataset.theme;
+        localStorage.removeItem('gds-theme');
+      } else {
+        document.documentElement.dataset.theme = value;
+        localStorage.setItem('gds-theme', value);
+      }
+    });
+  }
+</script>

@@ -1,0 +1,135 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Section from '../../components/Section.astro';
+import Tok from '../../components/Tok.astro';
+import { group, tokens, THEMES } from '../../lib/tokens';
+import contrast from '../../../tokens/contrast.json';
+
+const ramps = ['grey', 'accent', 'red', 'green'].map((name) => ({ name, steps: group(`color.${name}`) }));
+const extras = [...group('color.white'), ...group('color.black'), ...group('color.alpha')];
+const roles = ['text', 'bg', 'border', 'shadow'].map((name) => ({ name, list: group(`color.${name}`) }));
+
+const lum = (hex: string) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const ratio = (a: string, b: string) => {
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const pairs = contrast.pairs.map((p) => ({
+  ...p,
+  results: THEMES.map((theme) => ratio(tokens[p.fg].themes![theme].hex!, tokens[p.bg].themes![theme].hex!)),
+}));
+---
+
+<Docs
+  title="Colors"
+  description="Primitives hold the palette; semantic roles give it meaning per theme. Components read roles only."
+  sections={[
+    { id: 'roles', label: 'Semantic roles' },
+    { id: 'primitives', label: 'Primitives' },
+    { id: 'contrast', label: 'Contrast' },
+    { id: 'rules', label: 'Rules' },
+  ]}
+>
+  <Section id="roles" title="Semantic roles" lede='One name, a value per theme. Each role aliases a primitive; each column renders inside its own data-theme, so the swatch shows the real value.'>
+    {
+      roles.map((r) => (
+        <>
+          <h3>{r.name}</h3>
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                {THEMES.map((t) => <th scope="col">{t}</th>)}
+                <th scope="col">Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              {r.list.map((t) => (
+                <tr>
+                  <td><Tok name={t.cssVar} /></td>
+                  {THEMES.map((theme) => (
+                    <td>
+                      <span class="docs-role" data-theme={theme}>
+                        <span class="docs-swatch-chip" style={`background-color: var(${t.cssVar})`} />
+                        <span>{t.themes?.[theme]?.alias}</span>
+                      </span>
+                    </td>
+                  ))}
+                  <td>{t.description}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      ))
+    }
+  </Section>
+
+  <Section id="primitives" title="Primitives" lede="Placeholder OKLCH ramps. Never used by a component directly — only through a role.">
+    {
+      ramps.map((r) => (
+        <>
+          <h3>{r.name}</h3>
+          <div class="docs-ramp">
+            {r.steps.map((s) => (
+              <div class="docs-swatch">
+                <span class="docs-swatch-chip" style={`background-color: var(${s.cssVar})`} />
+                <span class="docs-swatch-name">{s.name.split('.').pop()}</span>
+                <span class="docs-swatch-hex">{s.hex}</span>
+              </div>
+            ))}
+          </div>
+        </>
+      ))
+    }
+    <h3>constants and alpha</h3>
+    <div class="docs-ramp">
+      {
+        extras.map((s) => (
+          <div class="docs-swatch">
+            <span class="docs-swatch-chip" style={`background-color: var(${s.cssVar})`} />
+            <span class="docs-swatch-name">{s.name.replace('color.', '')}</span>
+            <span class="docs-swatch-hex">{s.hex}{s.alpha !== undefined && ` · ${s.alpha}`}</span>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section id="contrast" title="Contrast" lede="Every pair in tokens/contrast.json is a build gate: npm run tokens:validate fails below the minimum.">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th scope="col">Foreground</th>
+          <th scope="col">Background</th>
+          <th scope="col">Min</th>
+          {THEMES.map((t) => <th scope="col">{t}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          pairs.map((p) => (
+            <tr>
+              <td><Tok name={p.fg} /></td>
+              <td><Tok name={p.bg} /></td>
+              <td>{p.min}:1</td>
+              {p.results.map((r) => <td>{r.toFixed(2)}:1</td>)}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Section>
+
+  <Section id="rules" title="Rules">
+    <ul>
+      <li>Components consume semantic roles only. The chain is one-way: component → semantic → primitive.</li>
+      <li>Theme by name, never by branch: the same <Tok name="--gds-color-text-primary" /> is light or dark depending on <code class="tok">data-theme</code>.</li>
+      <li>Alpha lives inside the token (<Tok name="--gds-color-alpha-black-40" />). Never stack <code class="tok">opacity</code> on top or fake a colour with it.</li>
+      <li>A new text/background pairing gets a row in <code class="tok">tokens/contrast.json</code> in the same change.</li>
+    </ul>
+  </Section>
+</Docs>

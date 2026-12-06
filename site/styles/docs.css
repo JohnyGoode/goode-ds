@@ -1,0 +1,538 @@
+/*
+ * Docs-site chrome. Never component styles — those live in components/<id>/<id>.css.
+ * Same token rule as the DS (stylelint enforces it). The only literals are the layout
+ * constants below, declared once as file-private custom properties.
+ * Not layered on purpose: chrome sits above the gds.* layers.
+ */
+:root {
+  --docs-sidebar-width: 15rem;
+  --docs-content-width: 56rem;
+  --docs-swatch-min: 4.5rem;
+  --docs-bar-height: 1rem;
+}
+
+/* Shell ------------------------------------------------------------------------------------ */
+
+.docs-skip {
+  position: absolute;
+  inset-inline-start: var(--gds-space-16);
+  inset-block-start: var(--gds-space-16);
+  z-index: 10;
+  padding: var(--gds-space-8) var(--gds-space-12);
+  border-radius: var(--gds-radius-m);
+  background-color: var(--gds-color-bg-inverse);
+  color: var(--gds-color-text-inverse);
+  transform: translateY(-200%);
+}
+
+.docs-skip:focus-visible {
+  transform: none;
+}
+
+.docs-shell {
+  display: grid;
+  grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr);
+  min-block-size: 100vh;
+}
+
+.docs-sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-24);
+  block-size: 100vh;
+  overflow-y: auto;
+  padding: var(--gds-space-24) var(--gds-space-16) var(--gds-space-40);
+  border-inline-end: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  background-color: var(--gds-color-bg-surface);
+}
+
+.docs-brand {
+  padding-inline: var(--gds-space-8);
+  color: var(--gds-color-text-primary);
+  font: var(--gds-text-heading-3);
+  text-decoration-line: none;
+}
+
+.docs-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-2);
+}
+
+.docs-nav-title {
+  margin: var(--gds-space-16) 0 var(--gds-space-4);
+  padding-inline: var(--gds-space-8);
+  color: var(--gds-color-text-tertiary);
+  font: var(--gds-text-caption);
+  text-transform: uppercase;
+}
+
+.docs-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gds-space-8);
+  padding: var(--gds-space-4) var(--gds-space-8);
+  border-radius: var(--gds-radius-s);
+  color: var(--gds-color-text-secondary);
+  font: var(--gds-text-body-s);
+  text-decoration-line: none;
+  transition: background-color var(--gds-motion-state);
+}
+
+@media (hover: hover) {
+  .docs-nav-link:hover {
+    background-color: var(--gds-color-bg-neutral-hover);
+    color: var(--gds-color-text-primary);
+  }
+}
+
+.docs-nav-link[aria-current="page"] {
+  background-color: var(--gds-color-bg-neutral);
+  color: var(--gds-color-text-primary);
+}
+
+.docs-nav-status {
+  color: var(--gds-color-text-tertiary);
+  font: var(--gds-text-caption);
+}
+
+.docs-theme {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-4);
+  margin-block-start: auto;
+  padding-inline: var(--gds-space-8);
+}
+
+.docs-theme-label {
+  color: var(--gds-color-text-tertiary);
+  font: var(--gds-text-caption);
+}
+
+.docs-theme-select {
+  padding: var(--gds-space-4) var(--gds-space-8);
+  border: var(--gds-border-width-thin) solid var(--gds-color-border-strong);
+  border-radius: var(--gds-radius-s);
+  background-color: var(--gds-color-bg-canvas);
+  color: var(--gds-color-text-primary);
+  font: var(--gds-text-body-s);
+}
+
+.docs-main {
+  inline-size: 100%;
+  max-inline-size: var(--docs-content-width);
+  padding: var(--gds-space-48) var(--gds-space-40) var(--gds-space-80);
+}
+
+@media (width < 48rem) {
+  .docs-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docs-sidebar {
+    position: static;
+    block-size: auto;
+    border-inline-end: none;
+    border-block-end: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  }
+
+  .docs-main {
+    padding: var(--gds-space-32) var(--gds-space-16) var(--gds-space-64);
+  }
+}
+
+/* Page header and "On this page" bar --------------------------------------------------------- */
+
+.docs-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-12);
+  margin-block-end: var(--gds-space-24);
+}
+
+.docs-title {
+  margin: 0;
+  font: var(--gds-text-heading-1);
+  letter-spacing: var(--gds-text-heading-1-letter-spacing);
+}
+
+.docs-lede {
+  margin: 0;
+  color: var(--gds-color-text-secondary);
+  font: var(--gds-text-body-l);
+}
+
+.docs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gds-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-badge {
+  padding: var(--gds-space-2) var(--gds-space-8);
+  border-radius: var(--gds-radius-full);
+  background-color: var(--gds-color-bg-subtle);
+  color: var(--gds-color-text-secondary);
+  font: var(--gds-text-caption);
+}
+
+.docs-toc {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  margin-block-end: var(--gds-space-8);
+  padding-block: var(--gds-space-12);
+  border-block-end: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  background-color: var(--gds-color-bg-canvas);
+}
+
+.docs-toc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gds-space-4) var(--gds-space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-toc-link {
+  color: var(--gds-color-text-secondary);
+  font: var(--gds-text-body-s);
+}
+
+/* Sections ---------------------------------------------------------------------------------- */
+
+.docs-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-16);
+  padding-block: var(--gds-space-40);
+  border-block-end: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  scroll-margin-block-start: var(--gds-space-48);
+}
+
+.docs-section:last-child {
+  border-block-end: none;
+}
+
+.docs-section h2 {
+  margin: 0;
+  font: var(--gds-text-heading-2);
+}
+
+.docs-section h3 {
+  margin: var(--gds-space-8) 0 0;
+  font: var(--gds-text-heading-3);
+}
+
+.docs-section p,
+.docs-section ul,
+.docs-section ol {
+  margin: 0;
+}
+
+.docs-section li + li {
+  margin-block-start: var(--gds-space-4);
+}
+
+.docs-anchor {
+  color: inherit;
+  text-decoration-line: none;
+}
+
+@media (hover: hover) {
+  .docs-anchor:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.docs-section-lede {
+  color: var(--gds-color-text-secondary);
+}
+
+/* Token chip --------------------------------------------------------------------------------- */
+
+.tok {
+  padding: 0 var(--gds-space-4);
+  border-radius: var(--gds-radius-s);
+  background-color: var(--gds-color-bg-subtle);
+  color: var(--gds-color-text-primary);
+  font: var(--gds-text-code);
+  white-space: nowrap;
+}
+
+/* Canvas ------------------------------------------------------------------------------------ */
+
+.docs-canvas-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-8);
+  margin: 0;
+}
+
+.docs-canvas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gds-space-16);
+  padding: var(--gds-space-40) var(--gds-space-24);
+  border: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  border-radius: var(--gds-radius-l);
+  background-color: var(--gds-color-bg-surface);
+  color: var(--gds-color-text-primary);
+}
+
+.docs-canvas[data-layout="grid"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--docs-swatch-min), 1fr));
+  justify-items: center;
+}
+
+.docs-caption {
+  color: var(--gds-color-text-tertiary);
+  font: var(--gds-text-caption);
+  text-align: center;
+}
+
+.docs-specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gds-space-8);
+}
+
+.docs-specimen-label {
+  color: var(--gds-color-text-secondary);
+  font: var(--gds-text-caption);
+}
+
+/* Docs-only state simulation: shows a pseudo-state statically by reading the component's own hooks.
+   Lives here, never in the component file. */
+.gds-button[data-docs-state="hover"] {
+  background-color: var(--_bg-hover);
+}
+
+.gds-button[data-docs-state="pressed"] {
+  background-color: var(--_bg-pressed);
+}
+
+.gds-button[data-docs-state="focus-visible"] {
+  outline: var(--gds-focus-ring-width) solid var(--gds-color-border-focus);
+  outline-offset: var(--gds-focus-ring-offset);
+}
+
+/* Tables and point lists -------------------------------------------------------------------- */
+
+/* .docs-section table: tables rendered from Markdown (the a11y spec) carry no class. */
+.docs-table,
+.docs-section table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font: var(--gds-text-body-s);
+}
+
+.docs-table th,
+.docs-table td,
+.docs-section table th,
+.docs-section table td {
+  padding: var(--gds-space-8) var(--gds-space-12) var(--gds-space-8) 0;
+  border-block-end: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.docs-table th,
+.docs-section table th {
+  color: var(--gds-color-text-tertiary);
+  font: var(--gds-text-label-s);
+}
+
+kbd {
+  padding: 0 var(--gds-space-4);
+  border: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  border-radius: var(--gds-radius-s);
+  background-color: var(--gds-color-bg-subtle);
+}
+
+.docs-points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-points li + li {
+  margin-block-start: 0;
+}
+
+.docs-points li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--gds-space-8);
+}
+
+.docs-do-dont {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--docs-sidebar-width), 1fr));
+  gap: var(--gds-space-16);
+}
+
+.docs-do-dont h3 {
+  margin: 0;
+}
+
+.docs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--docs-sidebar-width), 1fr));
+  gap: var(--gds-space-16);
+}
+
+.docs-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-4);
+  padding: var(--gds-space-20);
+  border: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  border-radius: var(--gds-radius-l);
+  background-color: var(--gds-color-bg-surface);
+  color: var(--gds-color-text-primary);
+  text-decoration-line: none;
+  transition: border-color var(--gds-motion-state);
+}
+
+@media (hover: hover) {
+  .docs-card:hover {
+    border-color: var(--gds-color-border-strong);
+  }
+}
+
+.docs-card strong {
+  font: var(--gds-text-heading-3);
+}
+
+.docs-card span {
+  color: var(--gds-color-text-secondary);
+  font: var(--gds-text-body-s);
+}
+
+/* Foundations ------------------------------------------------------------------------------- */
+
+.docs-ramp {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--docs-swatch-min), 1fr));
+  gap: var(--gds-space-8);
+}
+
+.docs-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gds-space-4);
+  font: var(--gds-text-caption);
+}
+
+.docs-swatch-chip {
+  block-size: var(--gds-space-48);
+  border: var(--gds-border-width-thin) solid var(--gds-color-border-default);
+  border-radius: var(--gds-radius-m);
+}
+
+.docs-swatch-name {
+  color: var(--gds-color-text-primary);
+}
+
+.docs-swatch-hex {
+  color: var(--gds-color-text-tertiary);
+}
+
+.docs-role {
+  display: flex;
+  align-items: center;
+  gap: var(--gds-space-8);
+  padding: var(--gds-space-4);
+  border-radius: var(--gds-radius-m);
+  background-color: var(--gds-color-bg-canvas);
+  color: var(--gds-color-text-secondary);
+}
+
+.docs-role .docs-swatch-chip {
+  flex: none;
+  inline-size: var(--gds-space-32);
+  block-size: var(--gds-space-32);
+}
+
+.docs-bar {
+  block-size: var(--docs-bar-height);
+  border-radius: var(--gds-radius-s);
+  background-color: var(--gds-color-bg-accent);
+}
+
+.docs-shape {
+  inline-size: var(--gds-space-64);
+  block-size: var(--gds-space-64);
+  border: var(--gds-border-width-thick) solid var(--gds-color-border-strong);
+  background-color: var(--gds-color-bg-subtle);
+}
+
+.docs-elevation {
+  display: flex;
+  align-items: flex-end;
+  inline-size: 100%;
+  block-size: var(--gds-space-80);
+  padding: var(--gds-space-12);
+  border-radius: var(--gds-radius-l);
+  background-color: var(--gds-color-bg-surface-raised);
+  color: var(--gds-color-text-secondary);
+  font: var(--gds-text-caption);
+}
+
+.docs-track {
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--gds-space-32);
+  border-radius: var(--gds-radius-full);
+  background-color: var(--gds-color-bg-subtle);
+}
+
+/* The rail is the track minus one dot; translating it by its own width moves the dot end to end
+   with transform only (compositor-friendly). Each demo sets its transition token inline. */
+.docs-dot-rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: calc(100% - var(--gds-space-32));
+}
+
+.docs-track[data-on] .docs-dot-rail {
+  transform: translateX(100%);
+}
+
+.docs-dot {
+  inline-size: var(--gds-space-32);
+  block-size: var(--gds-space-32);
+  border-radius: var(--gds-radius-full);
+  background-color: var(--gds-color-bg-accent);
+}
+
+.docs-type-sample {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

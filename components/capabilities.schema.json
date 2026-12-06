@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://johnygoode.github.io/goode-ds/capabilities.schema.json",
+  "title": "Component capabilities",
+  "description": "The machine-readable contract of one component: what an agent or a tool reads instead of the prose spec. Checked against the component's CSS by tools/validate-capabilities.mjs.",
+  "type": "object",
+  "required": ["id", "name", "version", "summary", "element", "class", "css", "axes", "states", "a11y"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Equals the folder name." },
+    "name": { "type": "string", "description": "Display name." },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "Equals the spec's frontmatter version." },
+    "summary": { "type": "string", "description": "One sentence: what it is for, and what it is not for." },
+    "element": { "type": "string", "description": "The root HTML element." },
+    "class": { "type": "string", "pattern": "^gds-[a-z0-9-]+$", "description": "The root class." },
+    "css": { "type": "string", "description": "The component stylesheet, relative to the folder." },
+    "axes": {
+      "type": "object",
+      "description": "Each axis is one data-* attribute with a closed set of values.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["attribute", "values", "default"],
+        "additionalProperties": false,
+        "properties": {
+          "attribute": { "type": "string", "pattern": "^data-[a-z0-9-]+$" },
+          "values": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } },
+          "default": { "type": "string", "description": "The value used when the attribute is absent. Has no CSS selector of its own." },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "states": { "type": "array", "items": { "enum": ["rest", "hover", "pressed", "focus-visible", "disabled", "selected", "loading", "error", "read-only"] } },
+    "slots": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["required", "content"],
+        "properties": {
+          "required": { "type": "boolean" },
+          "content": { "enum": ["text", "icon", "component", "any"] },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "a11y": {
+      "type": "object",
+      "required": ["role", "spec"],
+      "properties": {
+        "role": { "type": "string" },
+        "name": { "type": "string" },
+        "keyboard": { "type": "array", "items": { "type": "string" } },
+        "spec": { "type": "string" }
+      }
+    }
+  }
+}

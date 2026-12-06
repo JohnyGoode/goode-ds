@@ -1,0 +1,44 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Semantic colour roles, dark theme. Same names as color.light.json — only the aliases differ.",
+    "text": {
+      "primary": { "$value": "{color.grey.50}" },
+      "secondary": { "$value": "{color.grey.300}" },
+      "tertiary": { "$value": "{color.grey.400}" },
+      "disabled": { "$value": "{color.grey.600}" },
+      "inverse": { "$value": "{color.grey.950}" },
+      "accent": { "$value": "{color.accent.400}" },
+      "danger": { "$value": "{color.red.400}" },
+      "success": { "$value": "{color.green.400}" },
+      "on-accent": { "$value": "{color.white}" }
+    },
+    "bg": {
+      "canvas": { "$value": "{color.grey.950}" },
+      "surface": { "$value": "{color.grey.900}" },
+      "surface-raised": { "$value": "{color.grey.800}" },
+      "subtle": { "$value": "{color.grey.800}" },
+      "inverse": { "$value": "{color.grey.50}" },
+      "neutral": { "$value": "{color.grey.800}" },
+      "neutral-hover": { "$value": "{color.grey.700}" },
+      "neutral-pressed": { "$value": "{color.grey.600}" },
+      "accent": { "$value": "{color.accent.600}" },
+      "accent-hover": { "$value": "{color.accent.700}" },
+      "accent-pressed": { "$value": "{color.accent.800}" },
+      "danger-subtle": { "$value": "{color.red.950}" },
+      "success-subtle": { "$value": "{color.green.950}" },
+      "disabled": { "$value": "{color.grey.800}" },
+      "overlay": { "$value": "{color.alpha.black-60}" }
+    },
+    "border": {
+      "default": { "$value": "{color.grey.800}" },
+      "strong": { "$value": "{color.grey.600}" },
+      "focus": { "$value": "{color.accent.400}" },
+      "danger": { "$value": "{color.red.400}" }
+    },
+    "shadow": {
+      "soft": { "$value": "{color.alpha.black-40}" },
+      "strong": { "$value": "{color.alpha.black-60}" }
+    }
+  }
+}

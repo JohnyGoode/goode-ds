@@ -1,0 +1,16 @@
+{
+  "duration": {
+    "$type": "duration",
+    "$description": "Primitive durations. Consumed only through the transitions in semantic/motion.json. Reduced motion collapses every duration to near zero at the token level.",
+    "short": { "$value": { "value": 150, "unit": "ms" }, "$description": "Small state changes: colour, opacity." },
+    "medium": { "$value": { "value": 250, "unit": "ms" }, "$description": "Elements entering or moving." },
+    "long": { "$value": { "value": 400, "unit": "ms" }, "$description": "Large surfaces: sheets, page-level transitions." }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": { "$value": [0.2, 0, 0, 1], "$description": "On-screen movement and state changes." },
+    "enter": { "$value": [0, 0, 0, 1], "$description": "Decelerate — an element arriving." },
+    "exit": { "$value": [0.3, 0, 1, 1], "$description": "Accelerate — an element leaving." },
+    "linear": { "$value": [0, 0, 1, 1], "$description": "Progress and loops only." }
+  }
+}

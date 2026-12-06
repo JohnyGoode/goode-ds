@@ -1,0 +1,71 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Section from '../../components/Section.astro';
+import Tok from '../../components/Tok.astro';
+import { group, ms } from '../../lib/tokens';
+
+const transitions = group('motion');
+const durations = group('duration');
+const easings = group('easing');
+---
+
+<Docs
+  title="Motion"
+  description="Components animate through named transitions only. Durations and curves are primitives behind them."
+  sections={[
+    { id: 'transitions', label: 'Transitions' },
+    { id: 'primitives', label: 'Durations & curves' },
+    { id: 'rules', label: 'Rules' },
+  ]}
+>
+  <Section id="transitions" title="Transitions" lede="transition: transform var(--gds-motion-move). Press a row to play it.">
+    <table class="docs-table">
+      <thead>
+        <tr><th scope="col">Token</th><th scope="col">Use</th><th scope="col" style="inline-size: 35%">Demo</th></tr>
+      </thead>
+      <tbody>
+        {
+          transitions.map((t) => (
+            <tr>
+              <td><Tok name={t.cssVar} /></td>
+              <td>{t.description}</td>
+              <td>
+                <button type="button" class="gds-button" data-variant="secondary" data-size="s" data-play aria-label={`Play ${t.name}`}>
+                  Play
+                </button>
+                <div class="docs-track" data-track aria-hidden="true">
+                  <div class="docs-dot-rail" style={`transition: transform var(${t.cssVar})`}>
+                    <div class="docs-dot" />
+                  </div>
+                </div>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Section>
+
+  <Section id="primitives" title="Durations & curves" lede="Primitives. Never on a component directly.">
+    <ul class="docs-points">
+      {durations.map((d) => <li><Tok name={d.cssVar} /> <span>{ms(d.value)} — {d.description}</span></li>)}
+      {easings.map((e) => <li><Tok name={e.cssVar} /> <span>cubic-bezier({(e.value as number[]).join(', ')}) — {e.description}</span></li>)}
+    </ul>
+  </Section>
+
+  <Section id="rules" title="Rules">
+    <ul>
+      <li>Never a hand-written <code class="tok">transition: 200ms ease</code> — stylelint rejects it.</li>
+      <li>Move with <code class="tok">transform</code> and <code class="tok">opacity</code>; colour and border change only as state transitions.</li>
+      <li>Reduced motion is handled at the token: every duration collapses to 0.01ms. A component needs no override of its own.</li>
+      <li>An exit is shorter than its entrance.</li>
+    </ul>
+  </Section>
+</Docs>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-play]')) {
+    const track = button.nextElementSibling as HTMLElement;
+    button.addEventListener('click', () => track.toggleAttribute('data-on'));
+  }
+</script>

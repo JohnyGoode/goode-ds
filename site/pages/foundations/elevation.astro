@@ -1,0 +1,33 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Section from '../../components/Section.astro';
+import Canvas from '../../components/Canvas.astro';
+import Tok from '../../components/Tok.astro';
+import { group } from '../../lib/tokens';
+
+const shadows = group('shadow');
+---
+
+<Docs
+  title="Elevation"
+  description="Three shadow levels. Their colours alias the themed shadow roles, so dark mode deepens them on its own."
+  sections={[
+    { id: 'levels', label: 'Levels' },
+    { id: 'dark', label: 'On dark' },
+  ]}
+>
+  <Section id="levels" title="Levels">
+    <Canvas layout="grid">
+      {shadows.map((s) => <div class="docs-elevation" style={`box-shadow: var(${s.cssVar})`}>{s.name.split('.').pop()}</div>)}
+    </Canvas>
+    <ul class="docs-points">
+      {shadows.map((s) => <li><Tok name={s.cssVar} /> <span>{s.description}</span></li>)}
+    </ul>
+  </Section>
+
+  <Section id="dark" title="On dark" lede='The same tokens inside data-theme="dark".'>
+    <Canvas layout="grid" theme="dark">
+      {shadows.map((s) => <div class="docs-elevation" style={`box-shadow: var(${s.cssVar})`}>{s.name.split('.').pop()}</div>)}
+    </Canvas>
+  </Section>
+</Docs>

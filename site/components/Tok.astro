@@ -1,0 +1,12 @@
+---
+// A token name shown as content is always a chip — so a reader picks it out of a sentence at a glance.
+// <Tok name="--gds-space-16" /> or <Tok name="space.16" /> (a dotted name is turned into its CSS variable).
+interface Props {
+  name: string;
+  bare?: boolean;
+}
+const { name, bare = false } = Astro.props;
+const cssName = name.startsWith('--') ? name : `--gds-${name.replaceAll('.', '-')}`;
+---
+
+<code class="tok">{bare ? cssName : `var(${cssName})`}</code>

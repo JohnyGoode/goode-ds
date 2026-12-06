@@ -1,0 +1,90 @@
+/*
+ * Button — the reference component. New components copy this file's structure.
+ *
+ * API   <button class="gds-button" data-variant="primary|secondary" data-size="s|m|l">Label</button>
+ *       Defaults (no attribute): variant primary, size m. Contract: capabilities.json.
+ * Rules Semantic and component tokens only. Variants and sizes only re-point the private
+ *       hooks (--_*); the declarations that read them live once, in the base rule.
+ */
+@layer gds.components {
+  .gds-button {
+    --_height: var(--gds-button-height-m);
+    --_padding: var(--gds-button-padding-inline-m);
+    --_label: var(--gds-button-label-m);
+    --_bg: var(--gds-color-bg-accent);
+    --_bg-hover: var(--gds-color-bg-accent-hover);
+    --_bg-pressed: var(--gds-color-bg-accent-pressed);
+    --_fg: var(--gds-color-text-on-accent);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gds-button-gap);
+    min-block-size: var(--_height);
+    padding-block: 0;
+    padding-inline: var(--_padding);
+    /* Transparent, not none: forced-colours mode paints it, so the button keeps an outline there. */
+    border: var(--gds-border-width-thin) solid transparent;
+    border-radius: var(--gds-button-radius);
+    background-color: var(--_bg);
+    color: var(--_fg);
+    font: var(--_label);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color var(--gds-motion-state),
+      color var(--gds-motion-state);
+  }
+
+  /* Hover only where a pointer can hover — no sticky hover after a tap. */
+  @media (hover: hover) {
+    .gds-button:hover {
+      background-color: var(--_bg-hover);
+    }
+  }
+
+  .gds-button:active {
+    background-color: var(--_bg-pressed);
+  }
+
+  .gds-button:focus-visible {
+    outline: var(--gds-focus-ring-width) solid var(--gds-color-border-focus);
+    outline-offset: var(--gds-focus-ring-offset);
+  }
+
+  /* Variants */
+  .gds-button[data-variant="secondary"] {
+    --_bg: var(--gds-color-bg-neutral);
+    --_bg-hover: var(--gds-color-bg-neutral-hover);
+    --_bg-pressed: var(--gds-color-bg-neutral-pressed);
+    --_fg: var(--gds-color-text-primary);
+  }
+
+  /* Sizes */
+  .gds-button[data-size="s"] {
+    --_height: var(--gds-button-height-s);
+    --_padding: var(--gds-button-padding-inline-s);
+    --_label: var(--gds-button-label-s);
+  }
+
+  .gds-button[data-size="l"] {
+    --_height: var(--gds-button-height-l);
+    --_padding: var(--gds-button-padding-inline-l);
+    --_label: var(--gds-button-label-l);
+  }
+
+  /* Disabled — after the variants, so it wins at equal specificity. */
+  .gds-button:disabled,
+  .gds-button[aria-disabled="true"] {
+    --_bg: var(--gds-color-bg-disabled);
+    --_bg-hover: var(--gds-color-bg-disabled);
+    --_bg-pressed: var(--gds-color-bg-disabled);
+    --_fg: var(--gds-color-text-disabled);
+
+    cursor: not-allowed;
+  }
+}

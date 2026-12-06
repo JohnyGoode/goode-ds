@@ -1,0 +1,60 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Section from '../../components/Section.astro';
+import Tok from '../../components/Tok.astro';
+import { group, dim } from '../../lib/tokens';
+
+const styles = group('text');
+const families = group('font.family');
+const weights = group('font.weight');
+---
+
+<Docs
+  title="Typography"
+  description="Text styles set family, size, weight, line height and tracking together. Sizes are emitted in rem."
+  sections={[
+    { id: 'styles', label: 'Text styles' },
+    { id: 'primitives', label: 'Families & weights' },
+    { id: 'rules', label: 'Rules' },
+  ]}
+>
+  <Section id="styles" title="Text styles" lede="Use the shorthand: font: var(--gds-text-body-m). Each style also exposes its parts.">
+    <table class="docs-table">
+      <thead>
+        <tr><th scope="col">Sample</th><th scope="col">Token</th><th scope="col">Size / line</th><th scope="col">Weight</th></tr>
+      </thead>
+      <tbody>
+        {
+          styles.map((s) => (
+            <tr>
+              <td>
+                <p class="docs-type-sample" style={`font: var(${s.cssVar}); letter-spacing: var(${s.cssVar}-letter-spacing)`}>
+                  {s.name.replace('text.', '')}
+                </p>
+              </td>
+              <td><Tok name={s.cssVar} /></td>
+              <td>{dim(s.value.fontSize)} / {s.value.lineHeight}</td>
+              <td>{s.value.fontWeight}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Section>
+
+  <Section id="primitives" title="Families & weights" lede="Primitives — read only through the text styles.">
+    <ul class="docs-points">
+      {families.map((f) => <li><Tok name={f.cssVar} /> <span>{(f.value as string[]).join(', ')}</span></li>)}
+      {weights.map((w) => <li><Tok name={w.cssVar} /> <span>{w.value}</span></li>)}
+    </ul>
+  </Section>
+
+  <Section id="rules" title="Rules">
+    <ul>
+      <li>Always set a whole text style — never a font size alone.</li>
+      <li>One <Tok name="--gds-text-heading-1" /> per page; <Tok name="--gds-text-heading-3" /> is never a page's primary heading.</li>
+      <li>Nothing below <Tok name="--gds-text-caption" /> (12px).</li>
+      <li>Links always carry an underline — colour alone is not an affordance.</li>
+    </ul>
+  </Section>
+</Docs>

@@ -1,0 +1,10 @@
+/*
+ * goode-ds — the full bundle: tokens, the opt-in base layer, every component.
+ * Cascade layers keep the whole DS below any unlayered app CSS, so an app overrides a
+ * component without !important. Layer order is declared once, here.
+ */
+@layer gds.tokens, gds.base, gds.components;
+
+@import "../tokens/generated/tokens.css";
+@import "./base.css";
+@import "../components/button/button.css";

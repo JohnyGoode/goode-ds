@@ -1,0 +1,25 @@
+{
+  "button": {
+    "$description": "Component tier: values specific to Button. May alias semantic tokens or hold raw dimensions; never aliases a primitive.",
+    "height": {
+      "$type": "dimension",
+      "s": { "$value": { "value": 32, "unit": "px" } },
+      "m": { "$value": { "value": 40, "unit": "px" } },
+      "l": { "$value": { "value": 48, "unit": "px" }, "$description": "Meets the 44px touch target on its own." }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "s": { "$value": "{space.12}" },
+      "m": { "$value": "{space.16}" },
+      "l": { "$value": "{space.20}" }
+    },
+    "gap": { "$type": "dimension", "$value": "{space.8}" },
+    "radius": { "$type": "dimension", "$value": "{radius.m}" },
+    "label": {
+      "$type": "typography",
+      "s": { "$value": "{text.label-s}" },
+      "m": { "$value": "{text.label-m}" },
+      "l": { "$value": "{text.label-m}" }
+    }
+  }
+}

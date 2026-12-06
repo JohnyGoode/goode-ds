@@ -1,0 +1,61 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Section from '../../components/Section.astro';
+import Canvas from '../../components/Canvas.astro';
+import Tok from '../../components/Tok.astro';
+import { group, dim } from '../../lib/tokens';
+
+const space = group('space');
+const radius = group('radius');
+const borders = group('border-width');
+const focus = group('focus');
+---
+
+<Docs
+  title="Spacing & shape"
+  description="A 4px grid for space, a short radius scale, two border widths and one focus ring."
+  sections={[
+    { id: 'space', label: 'Space' },
+    { id: 'radius', label: 'Radius' },
+    { id: 'borders', label: 'Borders & focus' },
+  ]}
+>
+  <Section id="space" title="Space" lede="Named by px value, emitted in rem — space grows with the reader's font-size setting.">
+    <table class="docs-table">
+      <thead>
+        <tr><th scope="col">Token</th><th scope="col">px</th><th scope="col" style="inline-size: 50%">Scale</th></tr>
+      </thead>
+      <tbody>
+        {
+          space.map((s) => (
+            <tr>
+              <td><Tok name={s.cssVar} /></td>
+              <td>{dim(s.value)}</td>
+              <td><div class="docs-bar" style={`inline-size: var(${s.cssVar})`} /></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Section>
+
+  <Section id="radius" title="Radius">
+    <Canvas layout="grid">
+      {
+        radius.map((r) => (
+          <div class="docs-specimen">
+            <div class="docs-shape" style={`border-radius: var(${r.cssVar})`} />
+            <span class="docs-specimen-label">{r.name.split('.').pop()} · {dim(r.value)}</span>
+          </div>
+        ))
+      }
+    </Canvas>
+  </Section>
+
+  <Section id="borders" title="Borders & focus">
+    <ul class="docs-points">
+      {borders.map((b) => <li><Tok name={b.cssVar} /> <span>{dim(b.value)}</span></li>)}
+      {focus.map((f) => <li><Tok name={f.cssVar} /> <span>{dim(f.value)} — {f.description ?? 'the shared focus ring'}</span></li>)}
+    </ul>
+  </Section>
+</Docs>

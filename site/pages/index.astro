@@ -1,0 +1,89 @@
+---
+import Docs from '../layouts/Docs.astro';
+import Section from '../components/Section.astro';
+import { getCollection } from 'astro:content';
+import { url } from '../lib/url';
+import { tokens } from '../lib/tokens';
+
+const components = (await getCollection('components')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const tokenCount = Object.keys(tokens).length;
+---
+
+<Docs
+  title="goode-ds"
+  description="A personal design system — tokens, components and the rules that hold them together."
+  sections={[
+    { id: 'inside', label: "What's inside" },
+    { id: 'components', label: 'Components' },
+    { id: 'principles', label: 'Principles' },
+    { id: 'use', label: 'Using it' },
+  ]}
+>
+  <Section id="inside" title="What's inside">
+    <p>
+      The visual language is not defined yet: every value is a neutral placeholder. The structure is final — swap the values in
+      <code class="tok">tokens/src</code> and the whole system follows.
+    </p>
+    <div class="docs-cards">
+      <a class="docs-card" href={url('foundations/colors/')}>
+        <strong>Foundations</strong>
+        <span>Colour, type, spacing, elevation, motion — {tokenCount} tokens in three tiers.</span>
+      </a>
+      <a class="docs-card" href={url('components/button/')}>
+        <strong>Components</strong>
+        <span>Framework-agnostic CSS with a machine-readable contract per component.</span>
+      </a>
+      <a class="docs-card" href={url('tokens.json')}>
+        <strong>tokens.json</strong>
+        <span>Every token resolved per theme, with hex fallbacks — for tools and Figma.</span>
+      </a>
+      <a class="docs-card" href={url('llms.txt')}>
+        <strong>llms.txt</strong>
+        <span>The index an LLM or an agent reads first.</span>
+      </a>
+    </div>
+  </Section>
+
+  <Section id="components" title="Components">
+    <table class="docs-table">
+      <thead>
+        <tr><th scope="col">Component</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Purpose</th></tr>
+      </thead>
+      <tbody>
+        {
+          components.map((c) => (
+            <tr>
+              <td><a href={url(`components/${c.data.id}/`)}>{c.data.name}</a></td>
+              <td>{c.data.version}</td>
+              <td><span class="docs-badge">{c.data.status}</span></td>
+              <td>{c.data.summary}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </Section>
+
+  <Section id="principles" title="Principles">
+    <ul>
+      <li><strong>Tokens first.</strong> No literal design value anywhere — colour, length, type and motion all come from a token. Stylelint and the validators enforce it.</li>
+      <li><strong>Three tiers, one direction.</strong> Primitive → semantic → component. Components read semantic and component tokens; primitives stay behind.</li>
+      <li><strong>Contracts over prose.</strong> Each component ships a <code class="tok">capabilities.json</code> checked against its CSS, so specs cannot drift silently.</li>
+      <li><strong>Accessible by default.</strong> Contrast is a build gate, focus is always visible, reduced motion is handled at the token.</li>
+      <li><strong>No framework lock-in.</strong> The DS is CSS + tokens; this site is just one consumer.</li>
+    </ul>
+  </Section>
+
+  <Section id="use" title="Using it">
+    <p>Install from GitHub and import the bundle, or only the layers you need:</p>
+    <pre><code>npm install github:JohnyGoode/goode-ds
+
+@import "goode-ds/gds.css";          /* tokens + base + components */
+@import "goode-ds/tokens.css";       /* tokens only */</code></pre>
+    <p>
+      Theme: <code class="tok">data-theme="light"</code> or <code class="tok">data-theme="dark"</code> on any element; without it the OS
+      preference applies. The DS sits in cascade layers <code class="tok">gds.tokens</code> · <code class="tok">gds.base</code> ·
+      <code class="tok">gds.components</code>, so unlayered app CSS always wins.
+    </p>
+  </Section>
+</Docs>

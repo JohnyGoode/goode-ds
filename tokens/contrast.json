@@ -1,0 +1,19 @@
+{
+  "$description": "Colour pairs the validator checks in every theme (WCAG 2.x contrast ratio). Add a pair whenever a new text or control colour meets a background.",
+  "pairs": [
+    { "fg": "color.text.primary", "bg": "color.bg.canvas", "min": 4.5 },
+    { "fg": "color.text.primary", "bg": "color.bg.surface", "min": 4.5 },
+    { "fg": "color.text.primary", "bg": "color.bg.surface-raised", "min": 4.5 },
+    { "fg": "color.text.secondary", "bg": "color.bg.canvas", "min": 4.5 },
+    { "fg": "color.text.secondary", "bg": "color.bg.surface", "min": 4.5 },
+    { "fg": "color.text.tertiary", "bg": "color.bg.canvas", "min": 3 },
+    { "fg": "color.text.accent", "bg": "color.bg.canvas", "min": 4.5 },
+    { "fg": "color.text.danger", "bg": "color.bg.canvas", "min": 4.5 },
+    { "fg": "color.text.success", "bg": "color.bg.canvas", "min": 4.5 },
+    { "fg": "color.text.inverse", "bg": "color.bg.inverse", "min": 4.5 },
+    { "fg": "color.text.on-accent", "bg": "color.bg.accent", "min": 4.5 },
+    { "fg": "color.text.primary", "bg": "color.bg.neutral", "min": 4.5 },
+    { "fg": "color.border.strong", "bg": "color.bg.canvas", "min": 3 },
+    { "fg": "color.border.focus", "bg": "color.bg.canvas", "min": 3 }
+  ]
+}

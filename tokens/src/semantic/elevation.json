@@ -1,0 +1,26 @@
+{
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Elevation. Shadow colours alias the themed color.shadow roles, so dark mode deepens them automatically.",
+    "s": {
+      "$value": [
+        { "color": "{color.shadow.soft}", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 1, "unit": "px" }, "blur": { "value": 2, "unit": "px" }, "spread": { "value": 0, "unit": "px" } }
+      ],
+      "$description": "Resting cards."
+    },
+    "m": {
+      "$value": [
+        { "color": "{color.shadow.soft}", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 4, "unit": "px" }, "blur": { "value": 12, "unit": "px" }, "spread": { "value": 0, "unit": "px" } },
+        { "color": "{color.shadow.soft}", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 1, "unit": "px" }, "blur": { "value": 2, "unit": "px" }, "spread": { "value": 0, "unit": "px" } }
+      ],
+      "$description": "Menus and popovers."
+    },
+    "l": {
+      "$value": [
+        { "color": "{color.shadow.strong}", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 12, "unit": "px" }, "blur": { "value": 32, "unit": "px" }, "spread": { "value": 0, "unit": "px" } },
+        { "color": "{color.shadow.soft}", "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 2, "unit": "px" }, "blur": { "value": 6, "unit": "px" }, "spread": { "value": 0, "unit": "px" } }
+      ],
+      "$description": "Sheets and dialogs."
+    }
+  }
+}

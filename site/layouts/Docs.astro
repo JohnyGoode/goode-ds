@@ -1,0 +1,98 @@
+---
+import '../../styles/gds.css';
+import '../styles/docs.css';
+import { getCollection } from 'astro:content';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { url, samePath } from '../lib/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** In-page sections, in order — rendered as the sticky "On this page" bar. */
+  sections?: { id: string; label: string }[];
+}
+const { title, description, sections = [] } = Astro.props;
+
+const foundations = [
+  { href: 'foundations/colors/', label: 'Colors' },
+  { href: 'foundations/typography/', label: 'Typography' },
+  { href: 'foundations/spacing/', label: 'Spacing & shape' },
+  { href: 'foundations/elevation/', label: 'Elevation' },
+  { href: 'foundations/motion/', label: 'Motion' },
+];
+const components = (await getCollection('components'))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name))
+  .map((c) => ({ href: `components/${c.data.id}/`, label: c.data.name, status: c.data.status }));
+
+const current = Astro.url.pathname;
+const active = (href: string) => (samePath(current, url(href)) ? 'page' : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'goode-ds' ? title : `${title} · goode-ds`}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" href={url('llms.txt')} title="llms.txt" />
+    <script is:inline>
+      // Apply a pinned theme before first paint — no flash.
+      (() => {
+        const t = localStorage.getItem('gds-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="docs-skip" href="#main">Skip to content</a>
+    <div class="docs-shell">
+      <aside class="docs-sidebar">
+        <a class="docs-brand" href={url()}>goode-ds</a>
+        <nav class="docs-nav" aria-label="Documentation">
+          <a class="docs-nav-link" href={url()} aria-current={active('')}>Overview</a>
+          <p class="docs-nav-title">Foundations</p>
+          <ul class="docs-nav-list">
+            {foundations.map((f) => <li><a class="docs-nav-link" href={url(f.href)} aria-current={active(f.href)}>{f.label}</a></li>)}
+          </ul>
+          <p class="docs-nav-title">Components</p>
+          <ul class="docs-nav-list">
+            {
+              components.map((c) => (
+                <li>
+                  <a class="docs-nav-link" href={url(c.href)} aria-current={active(c.href)}>
+                    {c.label}
+                    {c.status !== 'stable' && <span class="docs-nav-status">{c.status}</span>}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <ThemeToggle />
+      </aside>
+
+      <main class="docs-main" id="main">
+        <header class="docs-header">
+          <slot name="eyebrow" />
+          <h1 class="docs-title">{title}</h1>
+          {description && <p class="docs-lede">{description}</p>}
+          <slot name="meta" />
+        </header>
+        {
+          sections.length > 0 && (
+            <nav class="docs-toc" aria-label="On this page">
+              <ul class="docs-toc-list">
+                {sections.map((s) => <li><a class="docs-toc-link" href={`#${s.id}`}>{s.label}</a></li>)}
+              </ul>
+            </nav>
+          )
+        }
+        <div class="docs-content">
+          <slot />
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

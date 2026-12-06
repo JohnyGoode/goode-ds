@@ -1,0 +1,26 @@
+{
+  "motion": {
+    "$type": "transition",
+    "$description": "Named transitions — the only motion a component may use: `transition: <property> var(--gds-motion-state)`. Each aliases the primitives, so reduced motion reaches them through the durations.",
+    "state": {
+      "$value": { "duration": "{duration.short}", "delay": { "value": 0, "unit": "ms" }, "timingFunction": "{easing.standard}" },
+      "$description": "Hover, pressed, selected: colour and opacity changes."
+    },
+    "move": {
+      "$value": { "duration": "{duration.medium}", "delay": { "value": 0, "unit": "ms" }, "timingFunction": "{easing.standard}" },
+      "$description": "An element changing position or size on screen."
+    },
+    "enter": {
+      "$value": { "duration": "{duration.medium}", "delay": { "value": 0, "unit": "ms" }, "timingFunction": "{easing.enter}" },
+      "$description": "An element appearing."
+    },
+    "exit": {
+      "$value": { "duration": "{duration.short}", "delay": { "value": 0, "unit": "ms" }, "timingFunction": "{easing.exit}" },
+      "$description": "An element leaving — shorter than its entrance."
+    },
+    "surface": {
+      "$value": { "duration": "{duration.long}", "delay": { "value": 0, "unit": "ms" }, "timingFunction": "{easing.enter}" },
+      "$description": "Sheets and large panels sliding in."
+    }
+  }
+}
