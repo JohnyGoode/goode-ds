@@ -4,9 +4,10 @@ import '../styles/docs.css';
 import { getCollection } from 'astro:content';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { url, samePath } from '../lib/url';
-// The docs are English: preload only Plex's Latin subset. Cyrillic and the rest load on demand
+// The docs are English: preload only the Latin subsets of Plex (body) and Manrope (headings). Cyrillic and the rest load on demand
 // through unicode-range (styles/fonts.css). Same asset as the CSS reference — Vite emits it once.
 import plexLatin from '../../fonts/ibm-plex-mono/ibm-plex-mono-var-roman-latin1.woff2?url';
+import manropeLatin from '../../fonts/manrope/manrope-var-latin.woff2?url';
 
 interface Props {
   title: string;
@@ -39,6 +40,7 @@ const active = (href: string) => (samePath(current, url(href)) ? 'page' : undefi
     <title>{title === 'goode-ds' ? title : `${title} · goode-ds`}</title>
     {description && <meta name="description" content={description} />}
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={plexLatin} as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="text/plain" href={url('llms.txt')} title="llms.txt" />
     <script is:inline>

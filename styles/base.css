@@ -18,9 +18,9 @@
     background-color: var(--gds-color-bg-canvas);
     color: var(--gds-color-text-primary);
     font: var(--gds-text-body-m);
-    /* Never fake a weight or an italic: Plex covers 100–700 and a true italic, and the fallbacks
-       declare their own bold (styles/fonts.css). */
-    font-synthesis: none;
+    /* Never fake a weight (both faces are variable; fallbacks declare their own bold). Manrope has
+       no italic, so its <cite> / <i> may lean as a synthesized oblique; Plex uses its true italic. */
+    font-synthesis: style;
   }
 
   /* A themed subtree starts its own colour context — inherited text colour was computed for the
@@ -60,8 +60,8 @@
     text-wrap: pretty;
   }
 
-  /* Emphasis is weight, not italic — Plex's Cyrillic italic is cursive (т, и, п change shape) and
-     italic slows some readers. Italic is for titles: <cite>, <i lang> for terms. */
+  /* Emphasis is weight, not italic — italic slows some readers, and Manrope has none of its own.
+     Italic is for titles: <cite>, <i lang> for terms. */
   strong,
   b {
     font-weight: var(--gds-weight-strong);

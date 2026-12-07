@@ -60,7 +60,7 @@
     --gds-color-alpha-white-16: oklch(1 0 0 / 0.16);
 
     /* primitive · font */
-    --gds-font-family-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+    --gds-font-family-sans: Manrope, gds-sans-fallback-helvetica, gds-sans-fallback-segoe, gds-sans-fallback-roboto, gds-sans-fallback-arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif;
     --gds-font-family-mono: "IBM Plex Mono", gds-mono-fallback-pt, gds-mono-fallback-menlo, gds-mono-fallback-cascadia, gds-mono-fallback-liberation, ui-monospace, monospace;
     --gds-font-weight-400: 400;
     --gds-font-weight-450: 450;
@@ -124,27 +124,27 @@
     --gds-space-80: 5rem;
 
     /* semantic · text */
-    --gds-text-display-font-family: var(--gds-font-family-system);
+    --gds-text-display-font-family: var(--gds-font-family-mono);
     --gds-text-display-font-size: 3rem;
     --gds-text-display-font-weight: var(--gds-weight-heading);
     --gds-text-display-line-height: 1.0833;
-    --gds-text-display-letter-spacing: -0.03rem;
+    --gds-text-display-letter-spacing: -0.06rem;
     --gds-text-display: var(--gds-text-display-font-weight) var(--gds-text-display-font-size)/var(--gds-text-display-line-height) var(--gds-text-display-font-family);
-    --gds-text-heading-1-font-family: var(--gds-font-family-system);
+    --gds-text-heading-1-font-family: var(--gds-font-family-mono);
     --gds-text-heading-1-font-size: 2.25rem;
     --gds-text-heading-1-font-weight: var(--gds-weight-heading);
     --gds-text-heading-1-line-height: 1.1111;
-    --gds-text-heading-1-letter-spacing: 0;
+    --gds-text-heading-1-letter-spacing: -0.0338rem;
     --gds-text-heading-1: var(--gds-text-heading-1-font-weight) var(--gds-text-heading-1-font-size)/var(--gds-text-heading-1-line-height) var(--gds-text-heading-1-font-family);
-    --gds-text-heading-2-font-family: var(--gds-font-family-system);
+    --gds-text-heading-2-font-family: var(--gds-font-family-mono);
     --gds-text-heading-2-font-size: 1.75rem;
     --gds-text-heading-2-font-weight: var(--gds-weight-heading);
     --gds-text-heading-2-line-height: 1.1429;
-    --gds-text-heading-2-letter-spacing: 0;
+    --gds-text-heading-2-letter-spacing: -0.0175rem;
     --gds-text-heading-2: var(--gds-text-heading-2-font-weight) var(--gds-text-heading-2-font-size)/var(--gds-text-heading-2-line-height) var(--gds-text-heading-2-font-family);
-    --gds-text-heading-3-font-family: var(--gds-font-family-system);
+    --gds-text-heading-3-font-family: var(--gds-font-family-mono);
     --gds-text-heading-3-font-size: 1.25rem;
-    --gds-text-heading-3-font-weight: var(--gds-weight-heading);
+    --gds-text-heading-3-font-weight: var(--gds-weight-subheading);
     --gds-text-heading-3-line-height: 1.3;
     --gds-text-heading-3-letter-spacing: 0;
     --gds-text-heading-3: var(--gds-text-heading-3-font-weight) var(--gds-text-heading-3-font-size)/var(--gds-text-heading-3-line-height) var(--gds-text-heading-3-font-family);
@@ -154,37 +154,37 @@
     --gds-text-numeral-line-height: 1.1;
     --gds-text-numeral-letter-spacing: 0;
     --gds-text-numeral: var(--gds-text-numeral-font-weight) var(--gds-text-numeral-font-size)/var(--gds-text-numeral-line-height) var(--gds-text-numeral-font-family);
-    --gds-text-body-l-font-family: var(--gds-font-family-mono);
+    --gds-text-body-l-font-family: var(--gds-font-family-sans);
     --gds-text-body-l-font-size: 1.0625rem;
     --gds-text-body-l-font-weight: var(--gds-weight-text);
     --gds-text-body-l-line-height: 1.6471;
     --gds-text-body-l-letter-spacing: 0;
     --gds-text-body-l: var(--gds-text-body-l-font-weight) var(--gds-text-body-l-font-size)/var(--gds-text-body-l-line-height) var(--gds-text-body-l-font-family);
-    --gds-text-body-m-font-family: var(--gds-font-family-mono);
+    --gds-text-body-m-font-family: var(--gds-font-family-sans);
     --gds-text-body-m-font-size: 0.9375rem;
     --gds-text-body-m-font-weight: var(--gds-weight-text);
     --gds-text-body-m-line-height: 1.6;
     --gds-text-body-m-letter-spacing: 0;
     --gds-text-body-m: var(--gds-text-body-m-font-weight) var(--gds-text-body-m-font-size)/var(--gds-text-body-m-line-height) var(--gds-text-body-m-font-family);
-    --gds-text-body-s-font-family: var(--gds-font-family-mono);
+    --gds-text-body-s-font-family: var(--gds-font-family-sans);
     --gds-text-body-s-font-size: 0.8125rem;
     --gds-text-body-s-font-weight: var(--gds-weight-text-small);
     --gds-text-body-s-line-height: 1.5385;
-    --gds-text-body-s-letter-spacing: 0.0163rem;
+    --gds-text-body-s-letter-spacing: 0.0081rem;
     --gds-text-body-s: var(--gds-text-body-s-font-weight) var(--gds-text-body-s-font-size)/var(--gds-text-body-s-line-height) var(--gds-text-body-s-font-family);
-    --gds-text-label-l-font-family: var(--gds-font-family-mono);
+    --gds-text-label-l-font-family: var(--gds-font-family-sans);
     --gds-text-label-l-font-size: 0.9375rem;
     --gds-text-label-l-font-weight: var(--gds-weight-label);
     --gds-text-label-l-line-height: 1.3333;
     --gds-text-label-l-letter-spacing: 0;
     --gds-text-label-l: var(--gds-text-label-l-font-weight) var(--gds-text-label-l-font-size)/var(--gds-text-label-l-line-height) var(--gds-text-label-l-font-family);
-    --gds-text-label-m-font-family: var(--gds-font-family-mono);
+    --gds-text-label-m-font-family: var(--gds-font-family-sans);
     --gds-text-label-m-font-size: 0.875rem;
     --gds-text-label-m-font-weight: var(--gds-weight-label);
     --gds-text-label-m-line-height: 1.4286;
     --gds-text-label-m-letter-spacing: 0.0088rem;
     --gds-text-label-m: var(--gds-text-label-m-font-weight) var(--gds-text-label-m-font-size)/var(--gds-text-label-m-line-height) var(--gds-text-label-m-font-family);
-    --gds-text-label-s-font-family: var(--gds-font-family-mono);
+    --gds-text-label-s-font-family: var(--gds-font-family-sans);
     --gds-text-label-s-font-size: 0.8125rem;
     --gds-text-label-s-font-weight: var(--gds-weight-label);
     --gds-text-label-s-line-height: 1.3846;
@@ -196,16 +196,16 @@
     --gds-text-overline-line-height: 1.3333;
     --gds-text-overline-letter-spacing: 0.045rem;
     --gds-text-overline: var(--gds-text-overline-font-weight) var(--gds-text-overline-font-size)/var(--gds-text-overline-line-height) var(--gds-text-overline-font-family);
-    --gds-text-caption-font-family: var(--gds-font-family-mono);
+    --gds-text-caption-font-family: var(--gds-font-family-sans);
     --gds-text-caption-font-size: 0.75rem;
     --gds-text-caption-font-weight: var(--gds-weight-text-small);
     --gds-text-caption-line-height: 1.5;
     --gds-text-caption-letter-spacing: 0.015rem;
     --gds-text-caption: var(--gds-text-caption-font-weight) var(--gds-text-caption-font-size)/var(--gds-text-caption-line-height) var(--gds-text-caption-font-family);
     --gds-text-code-font-family: var(--gds-font-family-mono);
-    --gds-text-code-font-size: 0.9375rem;
+    --gds-text-code-font-size: 0.875rem;
     --gds-text-code-font-weight: var(--gds-weight-text);
-    --gds-text-code-line-height: 1.6;
+    --gds-text-code-line-height: 1.5714;
     --gds-text-code-letter-spacing: 0;
     --gds-text-code: var(--gds-text-code-font-weight) var(--gds-text-code-font-size)/var(--gds-text-code-line-height) var(--gds-text-code-font-family);
 
@@ -214,7 +214,8 @@
     --gds-weight-text-small: var(--gds-font-weight-450);
     --gds-weight-label: var(--gds-font-weight-500);
     --gds-weight-strong: var(--gds-font-weight-600);
-    --gds-weight-heading: var(--gds-font-weight-600);
+    --gds-weight-heading: var(--gds-font-weight-500);
+    --gds-weight-subheading: var(--gds-font-weight-600);
 
     /* component · button */
     --gds-button-height-s: 32px;

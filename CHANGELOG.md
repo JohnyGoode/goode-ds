@@ -7,6 +7,13 @@ Components carry their own semver in their spec; this file records changes acros
 
 ### Changed
 
+- Type roles (ADR 0006, 0007): **Manrope** for text — body, labels, captions; **IBM Plex Mono** as
+  the accent — headings (Medium 500, SemiBold 600 at heading-3, tightening −0.02em → 0), numerals,
+  overlines, code (14px). Body measure 56ch. **Breaking:** `font.family.system` /
+  `--gds-font-family-system` is removed — primitives are named after fonts: `font.family.sans`
+  (Manrope) and `font.family.mono` (Plex). New role `weight.subheading`. Base layer allows a
+  synthesized oblique for Manrope, which has no italic.
+- Button 0.1.2: labels in Manrope.
 - Palette built around the owner's reference — a white watch dial with blue print. `grey.50` is
   the sampled dial white (`#f0f2f4`, the light canvas), `blue.800` the sampled dial ink
   (`#1d3658`, primary text). The `accent` primitive ramp is now `blue`; shadows and the light
@@ -25,6 +32,9 @@ Components carry their own semver in their spec; this file records changes acros
 
 ### Added
 
+- Manrope variable WOFF2 subsets (latin, latin-ext, cyrillic, cyrillic-ext, greek, vietnamese,
+  symbols) built from the official font, with per-weight metric-matched fallback faces (Helvetica
+  Neue, Arial, Segoe UI, Roboto). The docs preload the Latin subset; fonts are never inlined into CSS.
 - Weight roles (`weight.text`, `text-small`, `label`, `strong`, `heading`) and a polarity weight
   for labels on the accent surface (`weight.on-accent.label`); greyscale antialiasing in dark only.
 - `styles/fonts.css`: Plex Mono `@font-face` by unicode-range, plus metric-matched fallback faces

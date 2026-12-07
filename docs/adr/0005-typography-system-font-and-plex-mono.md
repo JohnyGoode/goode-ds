@@ -1,6 +1,6 @@
 # 0005. Typography: system font for headings, IBM Plex Mono for reading
 
-- Status: Accepted (owner's direction; final sign-off pending)
+- Status: Accepted; the roles are superseded by 0007 (Plex Mono became the accent, Manrope the body face). Scale, weight roles and fallbacks still apply.
 - Date: 2026-12-06
 
 ## Context

@@ -34,7 +34,7 @@ docs — `CLAUDE.md`, `AGENTS.md` and `.claude/{rules,skills,commands,agents}` a
 |---|---|---|
 | `token-usage` | always | No literal design values — every value is a `--gds-*` token. Missing token → propose one, don't improvise. |
 | `color` | always | Components read semantic roles; one name, a value per theme; contrast pairs are a gate. |
-| `typography` | always | System font for headings, Plex Mono for reading; whole styles; optical weights; 64ch; ≥ 12px. |
+| `typography` | always | Manrope for text, Plex Mono as the accent; whole styles; weight roles; 56ch; ≥ 12px. |
 | `motion` | always | `var(--gds-motion-*)` only; transform/opacity for movement; reduced motion lives in the token. |
 | `workflow` | always | Session lifecycle, git discipline, the done-checklist. |
 | `component-authoring` | `components/**`, `styles/**` | File layout, class + data-attribute API, private hooks, layers, contract in the same change. |

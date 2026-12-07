@@ -11,8 +11,8 @@ delete older ones (git keeps history).
   `PREFIX` in `tokens/scripts/lib.mjs` + `base` in `astro.config.mjs`.
 - Visual direction (owner, 2026-12-06): a white watch dial with blue print. The palette is
   anchored on two sampled colours — `grey.50` dial white = light canvas, `blue.800` dial ink =
-  light primary text; dark theme = the blue dial. Type (owner, 2026-12-06): system font for headings, IBM Plex Mono for
-  reading (ADR 0005). Shape and motion still placeholders.
+  light primary text; dark theme = the blue dial. Type (owner, 2026-12-07): Manrope for text, IBM Plex Mono as the accent —
+  headings, numerals, overlines, code (ADR 0007). Shape and motion still placeholders.
   Never name the watch brand in the repo.
 - The owner writes in Russian; replies in Russian, repo content in English.
 - The portfolio site (`JohnyGoode/portfolio`) is meant to consume this DS as a package.
@@ -51,8 +51,15 @@ delete older ones (git keeps history).
 - ChatGPT's "Font Design Agent" advice reviewed with the owner: an own "Goode Mono" (OFL fork of
   Plex) is parked as a separate project (roadmap: Idea).
 
+- Merged `feat/visual-language` into `main` (fdd119a) with the owner's go; CI and Pages deploy green.
+- Own typeface parked by the owner. Accent face found in knockout rounds (bold, gothic and condensed
+  directions rejected; the owner wanted refined, Plex-like construction, then pointed at Satoshi and
+  Involve): **Manrope** (ADR 0006), branch `feat/accent-manrope`.
+- After seeing Manrope, the owner swapped the roles: Manrope for text, Plex Mono as the accent
+  (ADR 0007). Measure 56ch; Button 0.1.2 (labels in Manrope).
+
 **Next**
 
-1. Owner signs off the typography → merge `feat/visual-language` into `main` (deploys the docs).
+1. Merge `feat/accent-manrope` after the owner's go (deploys the docs).
 2. Shape and motion character (radius scale, motion feel).
 3. Button: icon slot; then Link and Icon.

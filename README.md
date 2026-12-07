@@ -5,7 +5,7 @@ framework-agnostic component CSS with a machine-readable contract per component,
 [Astro](https://astro.build) docs site.
 
 > **Status:** structure in place. Colour is set — built around a white watch dial with blue print.
-> Type is set — system font for headings, IBM Plex Mono for reading. Shape and motion are still
+> Type is set — Manrope for text, IBM Plex Mono as the accent. Shape and motion are still
 > neutral placeholders.
 
 Docs: <https://johnygoode.github.io/goode-ds/> — redeployed on every push to `main`.
@@ -26,6 +26,7 @@ goode-ds/
 │   ├── capabilities.schema.json the contract format
 │   └── button/                  button.css · button.md · button-a11y.md · capabilities.json
 ├── styles/                      gds.css (bundle + layers) · fonts.css (@font-face) · base.css (opt-in defaults)
+├── fonts/manrope/               Manrope variable WOFF2 subsets (built from the official font) + OFL.txt
 ├── fonts/ibm-plex-mono/         IBM's official Plex Mono variable WOFF2 + OFL.txt (unmodified)
 ├── site/                        Astro docs site (pages, layout, docs components, docs.css)
 ├── tools/                       validate-capabilities.mjs
