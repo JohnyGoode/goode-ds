@@ -5,7 +5,7 @@ framework-agnostic component CSS with a machine-readable contract per component,
 [Astro](https://astro.build) docs site.
 
 > **Status:** structure in place. Colour is set — built around a white watch dial with blue print.
-> Type is set — Manrope for headings, IBM Plex Mono for reading. Shape and motion are still
+> Type is set — Manrope for text, IBM Plex Mono as the accent. Shape and motion are still
 > neutral placeholders.
 
 Docs: <https://johnygoode.github.io/goode-ds/> — redeployed on every push to `main`.

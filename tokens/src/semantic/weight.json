@@ -4,11 +4,11 @@
     "$description": "Weight roles. The same in both themes: on macOS the dark theme already renders light-on-dark one step lighter through greyscale antialiasing (styles/base.css) — a lighter weight on top would thin it twice. Only text whose polarity flips (weight.on-accent.*) is themed.",
     "text": {
       "$value": "{font.weight.400}",
-      "$description": "Body copy and code."
+      "$description": "Body copy (Manrope) and code (Plex Mono)."
     },
     "text-small": {
       "$value": "{font.weight.450}",
-      "$description": "13px and below — body-s, caption. 400 is under a pixel at 12px."
+      "$description": "13px and below — body-s, caption."
     },
     "label": {
       "$value": "{font.weight.500}",
@@ -20,7 +20,7 @@
     },
     "heading": {
       "$value": "{font.weight.500}",
-      "$description": "Display, heading-1, heading-2 — Manrope Medium: refined at large sizes."
+      "$description": "Display, heading-1, heading-2 — IBM Plex Mono Medium: the accent voice, precise rather than loud."
     },
     "subheading": {
       "$value": "{font.weight.600}",

@@ -19,7 +19,7 @@ const reading = [
 
 <Docs
   title="Typography"
-  description="Headings in Manrope, the accent face; everything you read in IBM Plex Mono. Sizes and tracking are rem."
+  description="Body text in Manrope; IBM Plex Mono is the accent — headings, figures, overlines, code. Sizes and tracking are rem."
   sections={[
     { id: 'families', label: 'Families' },
     { id: 'reading', label: 'Reading' },
@@ -29,17 +29,17 @@ const reading = [
     { id: 'rules', label: 'Rules' },
   ]}
 >
-  <Section id="families" title="Families" lede="Two voices: a refined geometric grotesque for structure, a precise monospace for reading — the dial and its scale.">
+  <Section id="families" title="Families" lede="Two voices: a refined geometric grotesque for reading, a precise monospace for the accent — the dial and its scale.">
     <div class="docs-cards">
       <div class="docs-family">
-        <span class="docs-specimen-label">Headings · <Tok name="--gds-font-family-accent" /></span>
+        <span class="docs-specimen-label">Accent · <Tok name="--gds-font-family-mono" /></span>
         <p class="docs-family-sample" style="font: var(--gds-text-heading-1); letter-spacing: var(--gds-text-heading-1-letter-spacing)" lang="ru">Двенадцать стульев</p>
-        <span>Manrope, variable 200–800, with full Cyrillic. Self-hosted, OFL — 38 KB for a Russian page, every weight.</span>
+        <span>IBM Plex Mono, variable 100–700 with a true italic: headings, figures, overlines, code. Self-hosted, OFL.</span>
       </div>
       <div class="docs-family">
-        <span class="docs-specimen-label">Text · <Tok name="--gds-font-family-mono" /></span>
+        <span class="docs-specimen-label">Text · <Tok name="--gds-font-family-sans" /></span>
         <p class="docs-family-sample" style="font: var(--gds-text-body-l)" lang="ru">Съешь же ещё этих мягких французских булок</p>
-        <span>IBM Plex Mono, variable 100–700 with a true italic. Self-hosted, OFL.</span>
+        <span>Manrope, variable 200–800, with full Cyrillic: body, labels, captions. Self-hosted, OFL.</span>
       </div>
     </div>
     <ul class="docs-points">
@@ -49,12 +49,12 @@ const reading = [
       Both faces are self-hosted and split by script; a page downloads only the subsets its characters need. Manrope takes 24 KB for Latin
       and 14 KB for Cyrillic, every weight. Plex arrives as IBM's own split WOFF2 files. Plain Russian text takes Latin and Cyrillic
       — 62 KB for every weight. The ruble sign adds the Latin Extended subset (24 KB), № and arrows the symbols subset (22 KB), italic its own set on
-      first use. Until they arrive, <code>gds-accent-fallback-*</code> and <code>gds-mono-fallback-*</code> faces draw local fonts — Helvetica Neue and
+      first use. Until they arrive, <code>gds-sans-fallback-*</code> and <code>gds-mono-fallback-*</code> faces draw local fonts — Helvetica Neue and
       PT Mono on macOS first — metric-matched to Manrope and Plex, so nothing jumps on swap.
     </p>
   </Section>
 
-  <Section id="reading" title="Reading" lede="Body text at 15/24 on a 64-character measure — the white dial and the blue one. The dark theme's only weight compensation is greyscale antialiasing.">
+  <Section id="reading" title="Reading" lede="Body text in Manrope at 15/24 on a 56ch measure (≈ 66 Russian characters) — the white dial and the blue one. The dark theme's only weight compensation is greyscale antialiasing.">
     {
       THEMES.map((theme) => (
         <div class="docs-reading" data-theme={theme} lang="ru">
@@ -138,10 +138,10 @@ const reading = [
   <Section id="rules" title="Rules">
     <ul>
       <li>Always set a whole text style — never a font size alone. Set the style's tracking where it has one.</li>
-      <li>Headings in <Tok name="--gds-font-family-accent" />; body, labels, captions and code in <Tok name="--gds-font-family-mono" />.</li>
+      <li>Body, labels and captions in <Tok name="--gds-font-family-sans" />; headings, figures, overlines and code in <Tok name="--gds-font-family-mono" />.</li>
       <li>Weights come from <Tok name="--gds-weight-text" /> and its siblings — never a raw number.</li>
-      <li>Emphasis with <code>&lt;strong&gt;</code>; italic only for titles. Body measure 64ch; never justify mono text.</li>
-      <li>Nothing below <Tok name="--gds-text-caption" /> (12px). Mono tracking: 0 from 15px, +0.02em at 12–13px, +0.01em on labels, +0.06em on capitals. Headings tighten as they grow: display −0.02em, heading-1 −0.015em, heading-2 −0.01em.</li>
+      <li>Emphasis with <code>&lt;strong&gt;</code>; italic only for titles. Body measure 56ch; never justify text.</li>
+      <li>Nothing below <Tok name="--gds-text-caption" /> (12px). Text tracking: 0 from 15px, +0.01em at 13px and on labels, +0.02em at 12px; +0.06em on mono capitals. Mono headings tighten as they grow: display −0.02em, heading-1 −0.015em, heading-2 −0.01em.</li>
       <li>One <Tok name="--gds-text-heading-1" /> per page; <Tok name="--gds-text-heading-3" /> is never a page's primary heading.</li>
       <li>Links always carry an underline — colour alone is not an affordance.</li>
     </ul>

@@ -1,6 +1,6 @@
 # 0006. Accent face: Manrope for headings
 
-- Status: Accepted — the owner chose Manrope (2026-12-07). Supersedes the headings part of ADR 0005.
+- Status: Accepted — the owner chose Manrope (2026-12-07). Its role (headings) is superseded by 0007: Manrope became the body face.
 - Date: 2026-12-07
 
 ## Context

@@ -1,7 +1,7 @@
 /*
  * Web fonts.
  *
- * Headings — Manrope (variable, weights 200–800). OFL with no reserved name, so the subsets are
+ * Body — Manrope (variable, weights 200–800): body, labels, captions. OFL with no reserved name, so the subsets are
  * built here from the official variable font: google/fonts ofl/manrope/Manrope[wght].ttf
  * (blob 75274da, commit b31870aff7; upstream github.com/googlefonts/manrope v4.505), with
  * fontTools 4.60.2:
@@ -10,7 +10,7 @@
  * "symbols" — every remaining non-private-use glyph (arrows, ≤ ≥ ≠ ≈ ∞, super/subscripts, ﬁ ﬂ).
  * Licence: fonts/manrope/OFL.txt.
  *
- * Reading — IBM Plex Mono (variable, weights 100–700, roman + italic) — IBM's official split
+ * Accent — IBM Plex Mono (variable, weights 100–700, roman + italic): headings, numerals, overlines, code — IBM's official split
  * WOFF2 files, unmodified (renamed for URLs only); unicode-range values copied from IBM's CSS.
  * Licence: fonts/ibm-plex-mono/OFL.txt (Reserved Font Name "Plex" — never ship a modified copy
  * under that name). Source: github.com/IBM/plex, packages/plex-mono-variable/fonts/split/woff2.
@@ -89,7 +89,7 @@
 }
 
 /*
- * Metric-matched fallbacks for Manrope, per weight — Manrope widens as it gets heavier, so each
+ * Metric-matched fallbacks for Manrope (the body face), per weight — Manrope widens as it gets heavier, so each
  * fallback face is matched to the Manrope weight it stands in for. Widths are letter-frequency-
  * weighted averages measured from the font files (Manrope instances 400 / 500 / 600: 0.4661 /
  * 0.4744 / 0.4827 em; Helvetica Neue 0.4528 / Medium 0.4686 / Bold 0.4841; Arial 0.4470 /
@@ -98,7 +98,7 @@
  * size-adjust = Manrope width / fallback width; ascent/descent = 1.066 / 0.3 em ÷ size-adjust.
  */
 @font-face {
-  font-family: "gds-accent-fallback-helvetica";
+  font-family: "gds-sans-fallback-helvetica";
   font-weight: 100 449;
   src: local("Helvetica Neue"), local("HelveticaNeue");
   size-adjust: 102.94%;
@@ -108,7 +108,7 @@
 }
 
 @font-face {
-  font-family: "gds-accent-fallback-helvetica";
+  font-family: "gds-sans-fallback-helvetica";
   font-weight: 450 549;
   src: local("Helvetica Neue Medium"), local("HelveticaNeue-Medium");
   size-adjust: 101.24%;
@@ -118,7 +118,7 @@
 }
 
 @font-face {
-  font-family: "gds-accent-fallback-helvetica";
+  font-family: "gds-sans-fallback-helvetica";
   font-weight: 550 900;
   src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
   size-adjust: 99.71%;
@@ -128,7 +128,7 @@
 }
 
 @font-face {
-  font-family: "gds-accent-fallback-segoe";
+  font-family: "gds-sans-fallback-segoe";
   src: local("Segoe UI"), local("SegoeUI");
   size-adjust: 106.72%;
   ascent-override: 99.89%;
@@ -137,7 +137,7 @@
 }
 
 @font-face {
-  font-family: "gds-accent-fallback-roboto";
+  font-family: "gds-sans-fallback-roboto";
   src: local("Roboto"), local("Roboto-Regular");
   size-adjust: 106.37%;
   ascent-override: 100.22%;
@@ -146,7 +146,7 @@
 }
 
 @font-face {
-  font-family: "gds-accent-fallback-arial";
+  font-family: "gds-sans-fallback-arial";
   font-weight: 100 549;
   src: local("Arial"), local("ArialMT");
   size-adjust: 106.13%;
@@ -156,7 +156,7 @@
 }
 
 @font-face {
-  font-family: "gds-accent-fallback-arial";
+  font-family: "gds-sans-fallback-arial";
   font-weight: 550 900;
   src: local("Arial Bold"), local("Arial-BoldMT");
   size-adjust: 99.73%;

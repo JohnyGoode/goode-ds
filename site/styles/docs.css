@@ -9,7 +9,7 @@
   --docs-content-width: 56rem;
   --docs-swatch-min: 4.5rem;
   --docs-bar-height: 1rem;
-  --docs-measure: 64ch;
+  --docs-measure: 56ch;
 }
 
 /* Shell ------------------------------------------------------------------------------------ */
@@ -293,7 +293,8 @@ html {
   color: var(--gds-color-text-secondary);
 }
 
-/* Reading measure: in a mono, ch is the width of every glyph, so 64ch is exactly 64 characters. */
+/* Reading measure: 56ch of Manrope ≈ 66 Russian characters (ch = the width of "0", 0.61 em; an
+   average Russian letter is 0.52 em). */
 .docs-lede,
 .docs-section-lede,
 .docs-section > p,

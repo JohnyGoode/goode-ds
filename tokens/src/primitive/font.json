@@ -1,15 +1,15 @@
 {
   "font": {
-    "$description": "Primitive type values. Consumed only through the text styles in semantic/typography.json and the weight roles in semantic/weight*.json.",
+    "$description": "Primitive type values, named after the fonts, not their roles. Roles are the text styles in semantic/typography.json and the weight roles in semantic/weight*.json.",
     "family": {
       "$type": "fontFamily",
-      "accent": {
+      "sans": {
         "$value": [
           "Manrope",
-          "gds-accent-fallback-helvetica",
-          "gds-accent-fallback-segoe",
-          "gds-accent-fallback-roboto",
-          "gds-accent-fallback-arial",
+          "gds-sans-fallback-helvetica",
+          "gds-sans-fallback-segoe",
+          "gds-sans-fallback-roboto",
+          "gds-sans-fallback-arial",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
@@ -18,7 +18,7 @@
           "system-ui",
           "sans-serif"
         ],
-        "$description": "Headings — Manrope (variable 200–800, self-hosted, styles/fonts.css): a geometric grotesque that sits with Plex Mono's open, engineered shapes. The gds-accent-fallback-* faces are local sans fonts metric-matched to Manrope, so headings don't jump when it loads."
+        "$description": "Manrope (variable 200–800, self-hosted, styles/fonts.css) — the reading face: body, labels, captions. The gds-sans-fallback-* faces are local sans fonts metric-matched to Manrope per weight, so text doesn't jump while it loads."
       },
       "mono": {
         "$value": [
@@ -30,7 +30,7 @@
           "ui-monospace",
           "monospace"
         ],
-        "$description": "Body, labels, captions, code — IBM Plex Mono (variable, self-hosted, styles/fonts.css). The gds-mono-fallback-* faces are local monospace fonts metric-matched to Plex's 0.6 em cell, so nothing reflows while Plex loads."
+        "$description": "IBM Plex Mono (variable 100–700 with a true italic, self-hosted) — the accent face: headings, large figures, overlines, code. The gds-mono-fallback-* faces are local monospace fonts metric-matched to Plex's 0.6 em cell."
       }
     },
     "weight": {

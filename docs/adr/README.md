@@ -11,7 +11,8 @@ one, and the old one is marked `Superseded by NNNN`.
 | [0003](0003-dtcg-tokens-and-own-pipeline.md) | DTCG 2025.10 tokens in three tiers, built by a small own pipeline | Accepted |
 | [0004](0004-component-structure-and-css-api.md) | Co-located component folders; class + data-attribute API; cascade layers; `gds` prefix | Accepted |
 | [0005](0005-typography-system-font-and-plex-mono.md) | IBM Plex Mono for reading; scale, weight roles, fallbacks (headings part superseded by 0006) | Accepted |
-| [0006](0006-accent-face-manrope.md) | Manrope as the accent face for headings | Accepted |
+| [0006](0006-accent-face-manrope.md) | Manrope chosen; its role superseded by 0007 | Accepted |
+| [0007](0007-type-roles-manrope-body-plex-accent.md) | Roles swapped: Manrope for text, IBM Plex Mono as the accent | Accepted |
 
 ## Template
 

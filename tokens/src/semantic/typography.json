@@ -1,20 +1,20 @@
 {
   "text": {
     "$type": "typography",
-    "$description": "Text styles. Headings in Manrope (the accent face); everything you read in IBM Plex Mono. Each emits font-family, font-size and letter-spacing in rem, font-weight, line-height and a `font` shorthand. Line heights land on whole pixels. Mono tracking: 0 from 15px, +0.02em at 12–13px (IBM Carbon's setting for Plex Mono), +0.01em on labels, +0.06em on capitals.",
+    "$description": "Text styles. Two faces, fixed roles: IBM Plex Mono is the accent — headings, numerals, overlines, code; Manrope is the reading face — body, labels, captions. Each style emits font-family, font-size and letter-spacing in rem, font-weight, line-height and a `font` shorthand. Line heights land on whole pixels.",
     "display": {
-      "$value": { "fontFamily": "{font.family.accent}", "fontSize": { "value": 48, "unit": "px" }, "fontWeight": "{weight.heading}", "lineHeight": 1.0833, "letterSpacing": { "value": -0.96, "unit": "px" } },
-      "$description": "Promo headlines. One per view. Manrope tracks tighter as it grows: −0.02em here, −0.015em at heading-1, −0.01em at heading-2."
+      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 48, "unit": "px" }, "fontWeight": "{weight.heading}", "lineHeight": 1.0833, "letterSpacing": { "value": -0.96, "unit": "px" } },
+      "$description": "Promo headlines in Plex Mono. One per view. Mono headlines tighten as they grow: −0.02em here, −0.015em at heading-1, −0.01em at heading-2."
     },
     "heading-1": {
-      "$value": { "fontFamily": "{font.family.accent}", "fontSize": { "value": 36, "unit": "px" }, "fontWeight": "{weight.heading}", "lineHeight": 1.1111, "letterSpacing": { "value": -0.54, "unit": "px" } },
+      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 36, "unit": "px" }, "fontWeight": "{weight.heading}", "lineHeight": 1.1111, "letterSpacing": { "value": -0.54, "unit": "px" } },
       "$description": "The page title. One per page."
     },
     "heading-2": {
-      "$value": { "fontFamily": "{font.family.accent}", "fontSize": { "value": 28, "unit": "px" }, "fontWeight": "{weight.heading}", "lineHeight": 1.1429, "letterSpacing": { "value": -0.28, "unit": "px" } }
+      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 28, "unit": "px" }, "fontWeight": "{weight.heading}", "lineHeight": 1.1429, "letterSpacing": { "value": -0.28, "unit": "px" } }
     },
     "heading-3": {
-      "$value": { "fontFamily": "{font.family.accent}", "fontSize": { "value": 20, "unit": "px" }, "fontWeight": "{weight.subheading}", "lineHeight": 1.3, "letterSpacing": { "value": 0, "unit": "px" } },
+      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 20, "unit": "px" }, "fontWeight": "{weight.subheading}", "lineHeight": 1.3, "letterSpacing": { "value": 0, "unit": "px" } },
       "$description": "Nested headings only — never a page's primary heading."
     },
     "numeral": {
@@ -22,40 +22,40 @@
       "$description": "Large figures — timers, stats, dial-scale numbers. Mono, so digits stay in fixed columns."
     },
     "body-l": {
-      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 17, "unit": "px" }, "fontWeight": "{weight.text}", "lineHeight": 1.6471, "letterSpacing": { "value": 0, "unit": "px" } },
-      "$description": "Lead paragraphs. Measure 64ch."
+      "$value": { "fontFamily": "{font.family.sans}", "fontSize": { "value": 17, "unit": "px" }, "fontWeight": "{weight.text}", "lineHeight": 1.6471, "letterSpacing": { "value": 0, "unit": "px" } },
+      "$description": "Lead paragraphs. Measure 56ch (≈ 66 Russian characters in Manrope)."
     },
     "body-m": {
-      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 15, "unit": "px" }, "fontWeight": "{weight.text}", "lineHeight": 1.6, "letterSpacing": { "value": 0, "unit": "px" } },
-      "$description": "Default body copy. Measure 64ch (in a mono, ch is every glyph)."
+      "$value": { "fontFamily": "{font.family.sans}", "fontSize": { "value": 15, "unit": "px" }, "fontWeight": "{weight.text}", "lineHeight": 1.6, "letterSpacing": { "value": 0, "unit": "px" } },
+      "$description": "Default body copy, Manrope. Measure 56ch (≈ 66 Russian characters)."
     },
     "body-s": {
-      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 13, "unit": "px" }, "fontWeight": "{weight.text-small}", "lineHeight": 1.5385, "letterSpacing": { "value": 0.26, "unit": "px" } },
-      "$description": "Secondary copy and table text."
+      "$value": { "fontFamily": "{font.family.sans}", "fontSize": { "value": 13, "unit": "px" }, "fontWeight": "{weight.text-small}", "lineHeight": 1.5385, "letterSpacing": { "value": 0.13, "unit": "px" } },
+      "$description": "Secondary copy and table text. +0.01em keeps small text open."
     },
     "label-l": {
-      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 15, "unit": "px" }, "fontWeight": "{weight.label}", "lineHeight": 1.3333, "letterSpacing": { "value": 0, "unit": "px" } },
+      "$value": { "fontFamily": "{font.family.sans}", "fontSize": { "value": 15, "unit": "px" }, "fontWeight": "{weight.label}", "lineHeight": 1.3333, "letterSpacing": { "value": 0, "unit": "px" } },
       "$description": "Labels of large controls (48px)."
     },
     "label-m": {
-      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 14, "unit": "px" }, "fontWeight": "{weight.label}", "lineHeight": 1.4286, "letterSpacing": { "value": 0.14, "unit": "px" } },
+      "$value": { "fontFamily": "{font.family.sans}", "fontSize": { "value": 14, "unit": "px" }, "fontWeight": "{weight.label}", "lineHeight": 1.4286, "letterSpacing": { "value": 0.14, "unit": "px" } },
       "$description": "Control labels: buttons, tabs, chips."
     },
     "label-s": {
-      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 13, "unit": "px" }, "fontWeight": "{weight.label}", "lineHeight": 1.3846, "letterSpacing": { "value": 0.13, "unit": "px" } },
+      "$value": { "fontFamily": "{font.family.sans}", "fontSize": { "value": 13, "unit": "px" }, "fontWeight": "{weight.label}", "lineHeight": 1.3846, "letterSpacing": { "value": 0.13, "unit": "px" } },
       "$description": "Labels of small controls and table headers."
     },
     "overline": {
       "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 12, "unit": "px" }, "fontWeight": "{weight.label}", "lineHeight": 1.3333, "letterSpacing": { "value": 0.72, "unit": "px" } },
-      "$description": "Section labels set in capitals (text-transform: uppercase where used) — the dial-scale voice. +0.06em is for capitals only."
+      "$description": "Section labels in Plex Mono capitals (text-transform: uppercase where used) — the dial-scale voice. +0.06em is for capitals only."
     },
     "caption": {
-      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 12, "unit": "px" }, "fontWeight": "{weight.text-small}", "lineHeight": 1.5, "letterSpacing": { "value": 0.24, "unit": "px" } },
-      "$description": "The smallest text style. Nothing goes below 12px."
+      "$value": { "fontFamily": "{font.family.sans}", "fontSize": { "value": 12, "unit": "px" }, "fontWeight": "{weight.text-small}", "lineHeight": 1.5, "letterSpacing": { "value": 0.24, "unit": "px" } },
+      "$description": "The smallest text style. Nothing goes below 12px. +0.02em tracking."
     },
     "code": {
-      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 15, "unit": "px" }, "fontWeight": "{weight.text}", "lineHeight": 1.6, "letterSpacing": { "value": 0, "unit": "px" } },
-      "$description": "Code — the body size, since it is the same family. Set it apart with a block or an outline, not a font."
+      "$value": { "fontFamily": "{font.family.mono}", "fontSize": { "value": 14, "unit": "px" }, "fontWeight": "{weight.text}", "lineHeight": 1.5714, "letterSpacing": { "value": 0, "unit": "px" } },
+      "$description": "Code — Plex Mono at 14px, a size under the 15px body so inline code doesn't shout. Set it apart with a chip or a block."
     }
   }
 }
